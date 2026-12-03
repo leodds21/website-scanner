@@ -8,13 +8,13 @@ export const OG_SIZE = { width: 1200, height: 630 };
 
 const COPY: Record<Locale, { alt: string; headline: string; subline: string }> = {
   "pt-BR": {
-    alt: "lsdias.dev scanner: descubra o que está atrapalhando o seu site",
-    headline: "Descubra o que está atrapalhando o seu site.",
+    alt: "lsdias.dev scanner: veja o que um site faz bem e o que falha",
+    headline: "Veja o que um site faz bem e o que falha.",
     subline: "Performance, SEO, acessibilidade e segurança em menos de um minuto.",
   },
   en: {
-    alt: "lsdias.dev scanner: find out what's holding your site back",
-    headline: "Find out what's holding your site back.",
+    alt: "lsdias.dev scanner: see what a site gets right and what it doesn't",
+    headline: "See what a site gets right and what it doesn't.",
     subline: "Performance, SEO, accessibility and security in under a minute.",
   },
 };

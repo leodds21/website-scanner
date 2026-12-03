@@ -15,7 +15,7 @@ export function HomeJsonLd({ locale }: { locale: Locale }) {
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Any",
     offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
-    creator: { "@type": "Person", name: "Leonardo Dias", url: "https://www.lsdias.dev" },
+    creator: { "@type": "Person", name: "Leonardo", url: "https://www.lsdias.dev" },
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
