@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: {
@@ -12,6 +12,7 @@ export default defineConfig({
     // one opt in per-file via a `// @vitest-environment jsdom` comment.
     environment: "node",
     include: ["**/*.test.ts", "**/*.test.tsx"],
+    exclude: [...configDefaults.exclude, ".worktrees/**"],
     setupFiles: ["./vitest.setup.ts"],
   },
 });

@@ -14,7 +14,7 @@ const eslintConfig = defineConfig([
       "unicorn/filename-case": ["error", { case: "camelCase" }],
     },
   },
-  // eslint-config-next's default ignores, plus test output and a local-only folder.
+  // eslint-config-next's default ignores, plus test output and local-only folders.
   globalIgnores([
     ".next/**",
     "out/**",
@@ -23,6 +23,7 @@ const eslintConfig = defineConfig([
     "diagn-stico-de-site/**",
     "test-results/**",
     "playwright-report/**",
+    ".worktrees/**",
   ]),
 ]);
 
