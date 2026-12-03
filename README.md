@@ -8,14 +8,14 @@ Checks a website's home page for security, SEO, accessibility and performance pr
 
 Paste any public URL; no account needed.
 
-[![CI](https://github.com/leodds21/Website-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/leodds21/Website-reviewer/actions/workflows/ci.yml)
+[![CI](https://github.com/leodds21/website-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/leodds21/website-scanner/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 ![A completed report: overall score with a per-category breakdown on the left, "Fix these first" and findings grouped by severity on the right](docs/assets/report.png)
 
-I used to check prospective clients' sites by hand in several tools and translate the results for owners who aren't technical. This app runs the same checks every time, explains every point it takes off, and ends with a contact step.
+I used to check sites by hand across several tools and then translate the results for people who aren't technical. This app runs the same checks every time and explains every point it takes off, in terms the site's owner can follow.
 
 ## Highlights
 
@@ -97,8 +97,8 @@ Errors reach the browser only as codes, content from analyzed sites is never ren
 Requires Node.js 22.19+.
 
 ```bash
-git clone https://github.com/leodds21/Website-reviewer.git
-cd Website-reviewer
+git clone https://github.com/leodds21/website-scanner.git
+cd website-scanner
 npm install
 cp .env.example .env.local   # every variable is optional
 npm run dev                  # http://localhost:3000

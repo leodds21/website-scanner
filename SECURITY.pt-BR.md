@@ -6,7 +6,7 @@ Só a branch `master` atual, que roda em [scan.lsdias.dev](https://scan.lsdias.d
 
 ## Como reportar uma vulnerabilidade
 
-Por favor, não abra uma issue pública. Reporte de forma privada: **[Report a vulnerability](https://github.com/leodds21/Website-reviewer/security/advisories/new)** (aba Security). Diga qual é o problema, como reproduzir e o que um atacante conseguiria fazer com ele.
+Por favor, não abra uma issue pública. Reporte de forma privada: **[Report a vulnerability](https://github.com/leodds21/website-scanner/security/advisories/new)** (aba Security). Diga qual é o problema, como reproduzir e o que um atacante conseguiria fazer com ele.
 
 O projeto é mantido por uma pessoa, então as respostas são no melhor esforço: confirmação em alguns dias, depois uma avaliação e, se confirmado, uma correção e uma nota no changelog. Se quiser, você recebe crédito no aviso. Não há programa de recompensa.
 

@@ -6,7 +6,7 @@ Only the current `master` branch, which runs at [scan.lsdias.dev](https://scan.l
 
 ## Reporting a vulnerability
 
-Please don't open a public issue. Report it privately: **[Report a vulnerability](https://github.com/leodds21/Website-reviewer/security/advisories/new)** (Security tab). Include what the problem is, how to reproduce it and what an attacker could do with it.
+Please don't open a public issue. Report it privately: **[Report a vulnerability](https://github.com/leodds21/website-scanner/security/advisories/new)** (Security tab). Include what the problem is, how to reproduce it and what an attacker could do with it.
 
 This is maintained by one person, so responses are best effort: an acknowledgment within a few days, then an assessment and, if confirmed, a fix and a changelog note. You can be credited in the advisory. There's no bug bounty.
 

@@ -6,7 +6,7 @@ Reportes de bug, correções e pequenas melhorias são bem-vindos.
 
 ## Issues
 
-Abra uma [issue](https://github.com/leodds21/Website-reviewer/issues/new/choose) com o template de bug ou de sugestão. Num bug, ajudam mais a URL analisada (se for pública), o que você esperava e o que aconteceu. Problemas de segurança vão pelo [SECURITY.pt-BR.md](SECURITY.pt-BR.md), nunca por issue pública.
+Abra uma [issue](https://github.com/leodds21/website-scanner/issues/new/choose) com o template de bug ou de sugestão. Num bug, ajudam mais a URL analisada (se for pública), o que você esperava e o que aconteceu. Problemas de segurança vão pelo [SECURITY.pt-BR.md](SECURITY.pt-BR.md), nunca por issue pública.
 
 ## Pull requests
 

@@ -8,14 +8,14 @@ Verifica a página inicial de um site em busca de problemas de segurança, SEO, 
 
 Cole qualquer URL pública; sem cadastro.
 
-[![CI](https://github.com/leodds21/Website-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/leodds21/Website-reviewer/actions/workflows/ci.yml)
+[![CI](https://github.com/leodds21/website-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/leodds21/website-scanner/actions/workflows/ci.yml)
 [![Licença: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [Arquitetura](docs/ARCHITECTURE.pt-BR.md) · [Desenvolvimento](docs/DEVELOPMENT.pt-BR.md) · [Segurança](SECURITY.pt-BR.md) · [Contribuindo](CONTRIBUTING.pt-BR.md)
 
 ![Um relatório pronto: nota geral com a explicação por categoria à esquerda, "Corrija primeiro" e os achados agrupados por gravidade à direita](docs/assets/report.pt-BR.png)
 
-Eu avaliava sites de possíveis clientes à mão, em várias ferramentas, e traduzia o resultado para donos de negócio sem conhecimento técnico. Este app roda as mesmas checagens toda vez, explica cada ponto que tira e termina num passo de contato.
+Eu avaliava sites à mão, em várias ferramentas, e depois traduzia o resultado para quem não é da área. Este app roda as mesmas checagens toda vez e explica cada ponto que tira, numa linguagem que o dono do site entende.
 
 ## Destaques
 
@@ -97,8 +97,8 @@ Erros chegam ao navegador só como códigos, conteúdo dos sites analisados nunc
 Requer Node.js 22.19+.
 
 ```bash
-git clone https://github.com/leodds21/Website-reviewer.git
-cd Website-reviewer
+git clone https://github.com/leodds21/website-scanner.git
+cd website-scanner
 npm install
 cp .env.example .env.local   # todas as variáveis são opcionais
 npm run dev                  # http://localhost:3000

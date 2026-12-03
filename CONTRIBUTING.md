@@ -6,7 +6,7 @@ Bug reports, fixes and small improvements are welcome.
 
 ## Issues
 
-Open an [issue](https://github.com/leodds21/Website-reviewer/issues/new/choose) with the bug or feature template. For a bug, the URL you analyzed (if public), what you expected and what happened help most. Security problems go through [SECURITY.md](SECURITY.md), never a public issue.
+Open an [issue](https://github.com/leodds21/website-scanner/issues/new/choose) with the bug or feature template. For a bug, the URL you analyzed (if public), what you expected and what happened help most. Security problems go through [SECURITY.md](SECURITY.md), never a public issue.
 
 ## Pull requests
 
