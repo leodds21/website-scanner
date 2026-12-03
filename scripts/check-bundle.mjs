@@ -2,6 +2,7 @@
 // language starts shipping the other one's dictionary. Run after `next build`.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { runInNewContext } from "node:vm";
 import { gzipSync } from "node:zlib";
 
 // gzip KB. Set from measured sizes plus about 5% headroom: room for small
@@ -21,11 +22,14 @@ const read = (path) => readFileSync(join(NEXT, path));
 const rootFiles = JSON.parse(read("build-manifest.json")).rootMainFiles.map((file) => file.replace(/^\/?_next\//, ""));
 
 function initialFiles(route) {
-  const manifest = read(join("server/app", route, "page_client-reference-manifest.js")).toString();
+  // Since Next 16.5 the manifest is a script that builds the object from
+  // shared arrays, so it is run in an empty context instead of parsed.
+  const context = {};
+  runInNewContext(read(join("server/app", route, "page_client-reference-manifest.js")).toString(), context);
   // entryJSFiles: the chunks the route's layouts and page load up front.
-  const entries = [...manifest.matchAll(/"entryJSFiles":(\{.*?\})\s*[,}]/g)].map((match) => JSON.parse(match[1]));
+  const entries = Object.values(context.__RSC_MANIFEST ?? {}).flatMap((manifest) => Object.values(manifest.entryJSFiles ?? {}));
   if (entries.length === 0) throw new Error(`No entryJSFiles in ${route}'s manifest; the Next build format may have changed.`);
-  return new Set([...rootFiles, ...entries.flatMap((entry) => Object.values(entry).flat())]);
+  return new Set([...rootFiles, ...entries.flat().map((file) => file.replace(/^\/?_next\//, ""))]);
 }
 
 let failed = false;
