@@ -18,6 +18,8 @@ One Next.js app (App Router, TypeScript). Each language has its own root layout;
 | `app/_shared/ogFonts.ts`, `ogMark.tsx` | Brand fonts and symbol for the preview images |
 | `app/i18n/` | One dictionary per language, the helpers that use them, locale constants |
 | `app/api/analyze/route.ts` | Validation, cache, lock, rate limit, streaming |
+| `app/api/health/route.ts`, `.github/workflows/health.yml` | Daily Redis check |
+| `lib/bearer.ts` | Bearer token check for the batch and health routes |
 | `lib/runAnalysis.ts` | Runs the checks concurrently and emits steps and the partial report |
 | `lib/buildReport.ts` | Builds the partial and the final report the same way |
 | `lib/analysisEvents.ts` | The stream's event types, shared by server and client |
@@ -93,6 +95,8 @@ Events (`lib/analysisEvents.ts`):
 
 After a `partial`, the stream always ends in `done`, since results only grow. The client reads the stream with `fetch`, not `EventSource`, so it can see error status and body.
 
+`GET /api/health` with `Authorization: Bearer <HEALTH_TOKEN>` writes `health:ping` and reads it back: `200` `{ redis: "ok" }`, `503` `{ redis: "error" | "not-configured" }`, `401` without the right token. `.github/workflows/health.yml` calls it once a day. Upstash archives a free database that goes a while without requests, and the in-memory fallback would hide that, so the write keeps it active and a failure fails the workflow, which GitHub emails about.
+
 ## Partial report
 
 The partial report goes out once `https`, `page`, `sitemapRobots` and `brokenLinks` have all settled and PageSpeed hasn't. Waiting for the page fetch matters: before it, Lighthouse's audits would stand in for the title and viewport checks and could then be replaced. `aggregateScore(results, failures, pending)` is the same function as for the final report:
@@ -110,6 +114,7 @@ The partial report goes out once `https`, `page`, `sitemapRobots` and `brokenLin
 | `inflight:<runId>:state` | `{ steps, partial?, final?, failed?, aborted? }` | 120 s |
 | `report:<id>` | `StoredReport` (version, id, targetUrl, domain, report, dates) | `REPORT_TTL_DAYS`, default 30 days |
 | `ratelimit:<ip>` | Request timestamps (sorted set) | 1 h |
+| `health:ping` | Time of the last health check | 7 days |
 
 The cache key ignores query and hash, which are usually tracking parameters. `http://` and `https://`, `www.` and a trailing slash stay separate keys because they are different inputs.
 

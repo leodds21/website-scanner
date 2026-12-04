@@ -4,12 +4,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 
 ## [Unreleased]
 
+### Added
+
+- A daily health check (`/api/health`, GitHub Actions) writes to Redis, so Upstash doesn't archive the database for inactivity, and fails with an email from GitHub when Redis is down or its token is read-only
+
+## [1.0.0] - 2026-12-03
+
 ### Changed
 
+- The repository is now `website-scanner` (was `Website-reviewer`); old GitHub links redirect
 - Interface text, share image and README present the tool as a portfolio piece: no sales pitch, and the contact form is for questions and comments about a result
 - Mixed content is critical when it includes scripts, styles, frames or forms, which browsers block; images and media alone stay at attention
 - Mixed content counts each address once, so a file used four times reads as one
 - An address sent from lsdias.dev's scanner section (`?url=…&from=portfolio`) comes in the field with the run button focused, without the older-link note; it still never runs on its own
+- Next.js 16.5.0
 
 ### Added
 

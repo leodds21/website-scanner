@@ -17,7 +17,8 @@ Todas as variáveis são opcionais:
 - sem `PAGESPEED_API_KEY`, as partes do Google aparecem como "não medido";
 - sem o Upstash, cache, limite, travas e relatórios compartilhados ficam em memória, por processo do servidor;
 - `REPORT_TTL_DAYS` define quanto tempo os links de relatório duram (padrão 30);
-- `BATCH_TOKEN` liga a página de lote; sem ele, todo código de acesso é recusado.
+- `BATCH_TOKEN` liga a página de lote; sem ele, todo código de acesso é recusado;
+- `HEALTH_TOKEN` abre o `/api/health`, que o workflow diário Health chama com o mesmo valor, guardado como secret no GitHub.
 
 O [`.env.example`](../.env.example) lista todas.
 

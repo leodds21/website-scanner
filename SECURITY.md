@@ -34,6 +34,8 @@ Vercel Speed Insights measures page speed (Core Web Vitals) without cookies. Rep
 
 `/pt-BR/batch` and `/en/batch` run a list of analyses with the access code in `BATCH_TOKEN`. The code only lifts the per-IP rate limit: URL validation, the SSRF guard, the cache and the locks stay the same. A wrong code gets `401`. The server compares codes in constant time and never logs them, and without `BATCH_TOKEN` it refuses every code. The browser keeps the code in `sessionStorage`, for that tab only.
 
+`/api/health` needs its own code, `HEALTH_TOKEN`, compared the same way. It only writes and reads a timestamp in Redis (`health:ping`), for the daily check that keeps the database active.
+
 ## Known advisories
 
-`npm audit` reports one dev-only chain in the ESLint config (`eslint-config-next` → `fast-glob` → `micromatch` → `braces`). It only runs during `npm run lint` and isn't part of the deployed app. Dependabot checks for a fix weekly.
+None. Dependabot checks the dependencies weekly and opens a pull request for each fix; CodeQL scans the code on every pull request.

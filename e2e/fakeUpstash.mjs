@@ -50,16 +50,19 @@ function run([name, ...args]) {
   }
 }
 
-// The client asks for base64 strings in responses.
 function encode(value) {
   if (typeof value === "string") return Buffer.from(value).toString("base64");
   if (Array.isArray(value)) return value.map(encode);
   return value;
 }
 
-function answer(command) {
+// Strings come back in base64 only when the client asks for it, as Upstash
+// does: @upstash/redis up to 1.38 sent `Upstash-Encoding: base64`, newer
+// versions send nothing and read plain strings.
+function answer(command, base64) {
   try {
-    return { result: encode(run(command)) };
+    const result = run(command);
+    return { result: base64 ? encode(result) : result };
   } catch (error) {
     return { error: error.message };
   }
@@ -73,7 +76,8 @@ createServer(async (request, response) => {
     return;
   }
   const parsed = JSON.parse(body || "[]");
+  const base64 = request.headers["upstash-encoding"] === "base64";
   const isBatch = request.url === "/pipeline" || request.url === "/multi-exec";
-  const result = isBatch ? parsed.map(answer) : answer(parsed);
+  const result = isBatch ? parsed.map((command) => answer(command, base64)) : answer(parsed, base64);
   response.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify(result));
 }).listen(port, () => console.log(`fake Upstash on ${port}`));
