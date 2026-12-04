@@ -18,6 +18,8 @@ Um único app Next.js (App Router, TypeScript). Cada idioma tem o próprio layou
 | `app/_shared/ogFonts.ts`, `ogMark.tsx` | Fontes e símbolo da marca para as imagens de prévia |
 | `app/i18n/` | Um dicionário por idioma, as funções que os usam, constantes de idioma |
 | `app/api/analyze/route.ts` | Validação, cache, trava, limite, streaming |
+| `app/api/health/route.ts`, `.github/workflows/health.yml` | Checagem diária do Redis |
+| `lib/bearer.ts` | Conferência do bearer token das rotas de lote e de saúde |
 | `lib/runAnalysis.ts` | Roda as checagens em paralelo e emite as etapas e o relatório parcial |
 | `lib/buildReport.ts` | Monta o relatório parcial e o final do mesmo jeito |
 | `lib/analysisEvents.ts` | Os tipos de evento do stream, compartilhados por servidor e cliente |
@@ -93,6 +95,8 @@ Eventos (`lib/analysisEvents.ts`):
 
 Depois de um `partial`, o stream sempre termina em `done`, porque os resultados só crescem. O cliente lê o stream com `fetch`, não `EventSource`, para ver o status e o corpo dos erros.
 
+`GET /api/health` com `Authorization: Bearer <HEALTH_TOKEN>` grava `health:ping` e lê de volta: `200` `{ redis: "ok" }`, `503` `{ redis: "error" | "not-configured" }`, `401` sem o token certo. O `.github/workflows/health.yml` a chama uma vez por dia. O Upstash arquiva um banco gratuito que passa um tempo sem requisições, e a alternativa em memória esconderia isso; a gravação mantém o banco ativo, e uma falha faz o workflow falhar, o que o GitHub avisa por e-mail.
+
 ## Relatório parcial
 
 O relatório parcial sai quando `https`, `page`, `sitemapRobots` e `brokenLinks` terminaram e o PageSpeed não. Esperar a busca da página importa: antes dela, as auditorias do Lighthouse substituiriam as checagens de título e viewport e poderiam ser trocadas depois. `aggregateScore(results, failures, pending)` é a mesma função do relatório final:
@@ -110,6 +114,7 @@ O relatório parcial sai quando `https`, `page`, `sitemapRobots` e `brokenLinks`
 | `inflight:<runId>:state` | `{ steps, partial?, final?, failed?, aborted? }` | 120 s |
 | `report:<id>` | `StoredReport` (versão, id, targetUrl, domínio, relatório, datas) | `REPORT_TTL_DAYS`, padrão 30 dias |
 | `ratelimit:<ip>` | Horários das requisições (sorted set) | 1 h |
+| `health:ping` | Horário da última checagem de saúde | 7 dias |
 
 A chave do cache ignora query e hash, que costumam ser parâmetros de rastreamento. `http://` e `https://`, `www.` e barra final continuam chaves separadas porque são entradas diferentes.
 
