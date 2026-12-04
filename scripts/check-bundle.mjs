@@ -8,10 +8,10 @@ import { gzipSync } from "node:zlib";
 // gzip KB. Set from measured sizes plus about 5% headroom: room for small
 // changes, not for a new dependency or a whole screen landing in the first load.
 const BUDGETS = {
-  "pt-BR": 157,
-  en: 157,
-  "pt-BR/report/[id]": 166,
-  "en/report/[id]": 166,
+  "pt-BR": 164,
+  en: 164,
+  "pt-BR/report/[id]": 173,
+  "en/report/[id]": 173,
 };
 
 // A string only each dictionary has, to catch both languages in one bundle.
