@@ -20,4 +20,5 @@ jobs:
       - name: Check Redis
         env:
           HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
-        run: curl -fsS --retry 3 --retry-delay 60 -H "Authorization: Bearer $HEALTH_TOKEN" https://scan.lsdias.dev/api/health
+        run: |
+          curl -fsS --retry 3 --retry-delay 60 -H "Authorization: Bearer $HEALTH_TOKEN" https://scan.lsdias.dev/api/health
