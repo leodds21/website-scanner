@@ -17,7 +17,8 @@ Every variable is optional:
 - without `PAGESPEED_API_KEY`, Google's parts show as "not measured";
 - without Upstash, the cache, rate limit, locks and shared reports live in memory, per server process;
 - `REPORT_TTL_DAYS` sets how long shared report links last (default 30);
-- `BATCH_TOKEN` turns on the batch page; without it, every access code is refused.
+- `BATCH_TOKEN` turns on the batch page; without it, every access code is refused;
+- `HEALTH_TOKEN` opens `/api/health`, which the daily Health workflow calls with the same value as a GitHub secret.
 
 [`.env.example`](../.env.example) lists them all.
 

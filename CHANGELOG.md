@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 
 ## [Unreleased]
 
+### Added
+
+- A daily health check (`/api/health`, GitHub Actions) writes to Redis, so Upstash doesn't archive the database for inactivity, and fails with an email from GitHub when Redis is down or its token is read-only
+
 ## [1.0.0] - 2026-12-03
 
 ### Changed
