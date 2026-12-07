@@ -27,7 +27,7 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-space-grotesk), sans-serif;
+  --font-heading: var(--font-display), sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
@@ -36,11 +36,11 @@
   body {
     background-color: var(--color-bg);
     color: var(--color-body);
-    font-family: var(--font-manrope), sans-serif;
+    font-family: var(--font-body), sans-serif;
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-space-grotesk), sans-serif;
+    font-family: var(--font-display), sans-serif;
     font-weight: 600;
     color: var(--color-text);
   }
