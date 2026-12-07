@@ -32,6 +32,24 @@
   --ring-lost: #b4c3da;
 }
 
+/* The home page: the same night, a step deeper and cooler, with its own action blue and ice-white
+   ticks: kin to lsdias.dev, not equal. Scoped, so the report and the rest keep the base tokens. */
+.home-stage {
+  --color-bg: #06080d;
+  --color-surface: #0b1019;
+  --color-surface-raised: #121a2a;
+  --color-field: #0e1522;
+  --color-line: rgb(160 190 255 / 0.1);
+  --color-line-strong: rgb(160 190 255 / 0.2);
+  --color-accent: #3563f0;
+  --color-accent-hover: #2b5be0;
+  --color-link: #a9ccff;
+  --ring-lit: #cfe3ff;
+  --ring-lit-muted: #7d9fd0;
+  --ring-dim: #3d5380;
+  background: var(--color-bg);
+}
+
 @theme inline {
   --font-heading: var(--font-display), sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
