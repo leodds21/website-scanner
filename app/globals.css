@@ -27,9 +27,9 @@
   --color-severity-sugestao: #9fb2cc;
   /* The tick ring: lit ticks are points kept, dim ones points lost. */
   --ring-lit: #8ccbff;
-  --ring-lit-muted: #3d5d87;
-  --ring-dim: #22355a;
-  --ring-lost: #5b7499;
+  --ring-lit-muted: #6f9acb;
+  --ring-dim: #4a6590;
+  --ring-lost: #b4c3da;
 }
 
 @theme inline {
@@ -100,7 +100,7 @@
 
 @keyframes ring-wait {
   0%, 100% { stroke: var(--ring-dim); }
-  50% { stroke: #2f4a73; }
+  50% { stroke: #6a87b4; }
 }
 
 :focus-visible {

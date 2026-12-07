@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RING_INNER as R_INNER, RING_OUTER as R_OUTER, polar, tickAngles, type RingSegment, type RingTick } from "@/lib/ring";
+import { RING_INNER as R_INNER, RING_OUTER as R_OUTER, SEGMENT_GAP_DEG, polar, tickAngles, type RingSegment, type RingTick } from "@/lib/ring";
 
 function wedge(from: number, to: number): string {
   const a = polar(from, R_INNER - 30);
@@ -27,6 +27,8 @@ export type TickRingProps<K extends string, O extends string> = {
   onSegmentSelect?: (segment: K) => void;
   // Lit ticks light in sequence once, when the ring first shows.
   reveal?: boolean;
+  // Seam between segments, in degrees.
+  gapDeg?: number;
   className?: string;
   children?: React.ReactNode;
 };
@@ -41,6 +43,7 @@ export function TickRing<K extends string, O extends string>({
   onSegmentPointer,
   onSegmentSelect,
   reveal = true,
+  gapDeg = SEGMENT_GAP_DEG,
   className = "",
   children,
 }: TickRingProps<K, O>) {
@@ -51,7 +54,7 @@ export function TickRing<K extends string, O extends string>({
     return () => cancelAnimationFrame(id);
   }, [reveal]);
 
-  const angles = tickAngles(segments, ticks.length || 1);
+  const angles = tickAngles(segments, ticks.length || 1, gapDeg);
 
   return (
     <div className={`relative aspect-square w-full ${className}`}>

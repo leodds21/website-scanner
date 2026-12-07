@@ -4,7 +4,7 @@ import type { Locale } from "../i18n/locale";
 import type { StepKey } from "@/lib/scanSteps";
 import { OG_FONT, ogFonts } from "./ogFonts";
 import { OgMark } from "./ogMark";
-import { RING_INNER, RING_OUTER, polar, scanRing, tickAngles } from "@/lib/ring";
+import { RING_INNER, RING_OUTER, SCAN_GAP_DEG, polar, scanRing, tickAngles } from "@/lib/ring";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -25,12 +25,12 @@ export const homeOgAlt = (locale: Locale) => COPY[locale].alt;
 
 // The home page's dial in mid-scan: the checks that usually land first are lit,
 // PageSpeed, the longest, still out. Same ring as the app, so the preview and the page match.
-const RING = { lit: "#8ccbff", dim: "#22355a" };
+const RING = { lit: "#8ccbff", dim: "#4a6590" };
 const LANDED = new Set<StepKey>(["https", "securityHeaders", "metaTags", "altImages", "sitemapRobots", "brokenLinks"]);
 
 function Dial({ size }: { size: number }) {
   const { ticks, segments } = scanRing(LANDED);
-  const angles = tickAngles(segments, ticks.length);
+  const angles = tickAngles(segments, ticks.length, SCAN_GAP_DEG);
   return (
     <div style={{ display: "flex", position: "relative", width: size, height: size, alignItems: "center", justifyContent: "center" }}>
       <svg width={size} height={size} viewBox="-210 -210 420 420" style={{ position: "absolute", top: 0, left: 0 }}>
