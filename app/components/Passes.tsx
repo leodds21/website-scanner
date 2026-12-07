@@ -29,7 +29,7 @@ export function Passes({ passes: all, open }: { passes: Pass[]; open: boolean })
                 <CheckIcon size={14} strokeWidth={2.5} className="shrink-0 translate-y-0.5 text-[var(--color-severity-ok)]" />
                 {t.pass[pass.code]}
               </span>
-              <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--color-subtle)] uppercase">{t.categories[pass.category]}</span>
+              <span className="text-[13px] text-[var(--color-subtle)]">{t.categories[pass.category]}</span>
             </li>
           ))}
         </ul>

@@ -205,14 +205,14 @@ export function BatchPage() {
 
         {rows.length > 0 && (
           <section className="flex flex-col gap-3">
-            <p role="status" className="font-mono text-xs tracking-[0.14em] text-[var(--color-subtle)] uppercase">
+            <p role="status" className="text-sm text-[var(--color-subtle)]">
               {t.batch.progress(finished, rows.length)}
             </p>
             {/* The table scrolls on its own on a phone; the page doesn't. "relative"
                 keeps the links' screen-reader text inside it too. */}
             <div className="relative overflow-x-auto rounded-lg border border-[var(--color-line)]">
               <table className="w-full min-w-[900px] text-left text-sm">
-                <thead className="border-b border-[var(--color-line)] font-mono text-[11px] tracking-[0.12em] text-[var(--color-label)] uppercase">
+                <thead className="border-b border-[var(--color-line)] text-xs font-semibold text-[var(--color-muted)]">
                   <tr>
                     <th scope="col" className="px-4 py-3 font-normal">{t.batch.columns.site}</th>
                     <th scope="col" className="px-4 py-3 font-normal">{t.batch.columns.status}</th>

@@ -29,9 +29,7 @@ export function TopIssues({ issues, score, provisional = false }: { issues: Issu
       {top.length === 0 ? (
         <p className="text-[15px] text-[var(--color-muted)]">{t.topIssuesNone}</p>
       ) : (
-        // The brand rail marks this as the part to read first.
-        <ol className="relative overflow-hidden rounded-xl border border-[var(--color-line-strong)] bg-[var(--color-surface)]">
-          <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[3px] bg-[linear-gradient(180deg,#6bcffa,#2e8bff_46%,#0b4ff5)]" />
+        <ol className="overflow-hidden rounded-2xl border border-[var(--color-line-strong)] bg-[var(--color-surface)]">
           {top.map((issue, index) => {
             const { title } = translateIssue(t, issue.code, issue.params);
             const severity = issue.severity === "critico" ? "critico" : "atencao";
@@ -40,12 +38,12 @@ export function TopIssues({ issues, score, provisional = false }: { issues: Issu
                 key={issue.code}
                 className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-b border-[var(--color-line)] px-5 py-5 last:border-b-0 sm:grid-cols-[3.25rem_minmax(0,1fr)] sm:px-7 sm:py-6"
               >
-                <span className="font-heading text-[28px] leading-none font-medium tracking-[-0.03em] text-[var(--color-label)] tabular-nums sm:text-[34px]">
-                  {String(index + 1).padStart(2, "0")}
+                <span className="font-heading text-[30px] leading-none font-semibold tracking-[-0.03em] text-[var(--color-link)] tabular-nums sm:text-[36px]">
+                  {index + 1}
                 </span>
                 <div className="flex min-w-0 flex-col gap-1.5">
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--color-subtle)] uppercase">{t.categories[issue.category]}</span>
                   <p className="text-base leading-snug font-semibold text-[var(--color-text)] sm:text-[17px]">{title}</p>
+                  <span className="text-[13px] text-[var(--color-subtle)]">{t.categories[issue.category]}</span>
                   <div className="mt-1 flex flex-wrap items-center gap-x-5">
                     <span className={`flex items-center gap-2 text-xs font-semibold ${SEVERITY_TEXT[severity]}`}>
                       <SeverityMark kind={severity} />
