@@ -3,11 +3,15 @@
 import { useState } from "react";
 import { CheckIcon, SpinnerIcon } from "./Icons";
 import { AppHeader, Brand, ErrorNote, PageContainer, buttonClass } from "./Chrome";
+import { overallLabel, overallShown } from "./ScoreSummary";
+import { SEVERITY_TEXT } from "./SeverityMark";
+import { TickRing } from "./TickRing";
 import { useLanguage } from "@/app/i18n/LanguageContext";
 import { synthesizeCriticalImpact, translateIssue, translateRecommendation } from "@/app/i18n/translate";
 import { useContactForm } from "@/app/hooks/useContactForm";
 import type { AnalyzeReport } from "@/lib/report";
 import type { Issue } from "@/lib/issues";
+import { scoreRing } from "@/lib/ring";
 
 const fieldClass =
   "w-full rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-field)] px-3.5 py-3 text-[15px] text-[var(--color-text)]";
@@ -41,6 +45,8 @@ export function NextStepScreen({
     if (!contact.message) setContact({ ...contact, message: t.manualMessagePrefill(report.domain) });
   }
 
+  const ring = scoreRing(report.score);
+  const { severity, noScore } = overallShown(report, false);
   const criticalIssues = report.issues.filter((issue) => issue.severity === "critico");
   const impactSynthesis = synthesizeCriticalImpact(t, criticalIssues);
 
@@ -63,6 +69,18 @@ export function NextStepScreen({
 
       <PageContainer as="main" className="grid flex-1 items-start gap-10 py-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16 lg:py-14">
         <section className="flex min-w-0 flex-col gap-6">
+          {/* The report's ring, small: this screen is still about that score. */}
+          <div className="flex items-center gap-5">
+            <TickRing ticks={ring.ticks} segments={ring.segments} reveal={false} className="w-[104px] max-w-[104px] shrink-0">
+              <span className="font-heading text-[30px] leading-none font-semibold tracking-[-0.04em] text-[var(--color-text)] tabular-nums">
+                {noScore ? "--" : report.score.overall}
+              </span>
+            </TickRing>
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <span className="text-sm text-[var(--color-muted)]">{t.overallScore}</span>
+              <span className={`text-lg font-semibold ${SEVERITY_TEXT[severity]}`}>{overallLabel(t, severity)}</span>
+            </div>
+          </div>
           <h1 className="text-[34px] leading-[1.08] font-medium tracking-[-0.03em] sm:text-[44px]">{copy.headline}</h1>
           <p className="text-base leading-relaxed text-[var(--color-muted)]">{copy.body}</p>
 
