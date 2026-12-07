@@ -161,6 +161,10 @@ dialog::backdrop {
     --color-subtle: #5a667a;
     --color-link: #1f5fd1;
     --color-label: #1f5fd1;
+    --ring-lit: #1f5fd1;
+    --ring-lit-muted: #1f5fd1;
+    --ring-lost: #46556b;
+    --ring-dim: #cfd7e3;
     --color-severity-critico: #d23b2a;
     --color-severity-critico-text: #a8261a;
     --color-severity-atencao: #d08c00;
@@ -183,14 +187,14 @@ dialog::backdrop {
     @bottom-left {
       content: "lsdias.dev · scanner";
       padding-left: 14mm;
-      font: 7.5pt ui-monospace, monospace;
-      letter-spacing: 0.08em;
+      font: 7.5pt system-ui, sans-serif;
+      letter-spacing: 0.04em;
       color: #5a667a;
     }
     @bottom-right {
       content: counter(page) " / " counter(pages);
       padding-right: 14mm;
-      font: 7.5pt ui-monospace, monospace;
+      font: 7.5pt system-ui, sans-serif;
       color: #5a667a;
     }
   }
@@ -236,6 +240,10 @@ dialog::backdrop {
   --color-line-strong: #2a3650;
   --color-link: #7fc4ff;
   --color-label: #68b5ff;
+  --ring-lit: #8ccbff;
+  --ring-lit-muted: #6f9acb;
+  --ring-lost: #b4c3da;
+  --ring-dim: #4a6590;
   --color-severity-critico: #ff8a7a;
   --color-severity-critico-text: #ffb3a8;
   --color-severity-atencao: #f2b84b;
