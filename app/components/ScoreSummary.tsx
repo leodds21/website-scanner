@@ -85,13 +85,25 @@ function ScoreBreakdown({
   );
 }
 
+function Header({ onClick, pressed, children }: { onClick?: () => void; pressed?: boolean; children: React.ReactNode }) {
+  const className = "flex w-full items-center justify-between gap-3 text-left";
+  if (!onClick) return <div className={className}>{children}</div>;
+  return (
+    <button type="button" onClick={onClick} aria-pressed={pressed} className={`${className} min-h-9 cursor-pointer`}>
+      {children}
+    </button>
+  );
+}
+
 function CategoryRow({
   category,
   result,
   loadSeconds,
   stopped,
   focused,
+  pinned,
   onFocusChange,
+  onTogglePin,
   onPointComponent,
 }: {
   category: CategoryKey;
@@ -100,7 +112,9 @@ function CategoryRow({
   // Google's measurement ended without a result: nothing is still coming.
   stopped: boolean;
   focused: boolean;
+  pinned: boolean;
   onFocusChange: (focused: boolean) => void;
+  onTogglePin: () => void;
   onPointComponent: (key: ScoreComponentKey | null) => void;
 }) {
   const { t } = useLanguage();
@@ -132,7 +146,10 @@ function CategoryRow({
       onBlur={onRing ? (event) => !event.currentTarget.contains(event.relatedTarget) && onFocusChange(false) : undefined}
       className={`rounded-lg px-3 py-2.5 transition-colors ${focused ? "bg-[var(--color-surface-raised)]" : ""}`}
     >
-      <div className="flex items-center justify-between gap-3">
+      <Header
+        // A scored category pins its lost points on the ring when tapped: touch has no hover.
+        {...(onRing ? { onClick: onTogglePin, pressed: pinned } : {})}
+      >
         <span className="flex items-center gap-2.5 text-[15px] font-medium text-[var(--color-text)]">
           <SeverityMark kind={severity} />
           {t.categories[category]}
@@ -141,7 +158,7 @@ function CategoryRow({
           {result.score === null ? <span className="text-[13px]">{t.severity[severity]}</span> : result.score}
           {result.score !== null && <span className="sr-only"> · {t.severity[result.severity]}</span>}
         </span>
-      </div>
+      </Header>
       {note && <p className="mt-1 pl-[18px] text-xs leading-snug text-[var(--color-subtle)]">{note}</p>}
       {result.score !== null && (
         <details className="pl-[18px]">
@@ -174,8 +191,12 @@ export function overallLabel(t: Dictionary, severity: Severity): string {
  */
 export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeReport; unfinished?: boolean }) {
   const { t } = useLanguage();
-  const [focus, setFocus] = useState<CategoryKey | null>(null);
-  const [focusOwner, setFocusOwner] = useState<ScoreComponentKey | null>(null);
+  // Hover and keyboard focus are transient; a tap (no hover on touch) pins a category.
+  const [hover, setHover] = useState<{ category: CategoryKey; owner: ScoreComponentKey | null } | null>(null);
+  const [pinned, setPinned] = useState<CategoryKey | null>(null);
+  const togglePin = (key: CategoryKey) => setPinned((current) => (current === key ? null : key));
+  const focus = hover?.category ?? pinned;
+  const focusOwner = hover?.owner ?? null;
 
   const measuredScores = CATEGORY_KEYS.map((key) => report.score[key].score).filter((score): score is number => score !== null);
   const measured = measuredScores.length;
@@ -202,10 +223,8 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
         focus={focus}
         focusOwner={focusOwner}
         ownerColor={lostTone(focusOwner)}
-        onSegmentPointer={(key) => {
-          setFocus(key);
-          setFocusOwner(null);
-        }}
+        onSegmentPointer={(key) => setHover(key ? { category: key, owner: null } : null)}
+        onSegmentSelect={togglePin}
         className="mx-auto max-w-[340px]"
       >
         {focus !== null && focusedScore !== null ? (
@@ -256,14 +275,10 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
             loadSeconds={key === "performance" ? report.loadSeconds : undefined}
             stopped={unfinished}
             focused={focus === key}
-            onFocusChange={(on) => {
-              setFocus(on ? key : null);
-              setFocusOwner(null);
-            }}
-            onPointComponent={(component) => {
-              setFocus(key);
-              setFocusOwner(component);
-            }}
+            pinned={pinned === key}
+            onFocusChange={(on) => setHover(on ? { category: key, owner: null } : null)}
+            onTogglePin={() => togglePin(key)}
+            onPointComponent={(component) => setHover({ category: key, owner: component })}
           />
         ))}
       </ul>
