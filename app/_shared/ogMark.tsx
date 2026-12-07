@@ -1,8 +1,8 @@
 // The LD symbol (app/components/LogoMark.tsx) for the preview images, which
 // can't run client components. One per image, so a fixed gradient id is safe.
-export function OgMark({ height }: { height: number }) {
+export function OgMark({ height, gap = height * 0.42 }: { height: number; gap?: number }) {
   return (
-    <svg viewBox="16 2 210 193" height={height} width={Math.round((height * 210) / 193)} style={{ marginRight: height * 0.42 }}>
+    <svg viewBox="16 2 210 193" height={height} width={Math.round((height * 210) / 193)} style={{ marginRight: gap }}>
       <defs>
         <linearGradient id="ld" x1="60" y1="30" x2="180" y2="210" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#6BCFFA" />
