@@ -83,7 +83,7 @@ export function HomeScreen({
                     placeholder={t.urlPlaceholder}
                     value={url}
                     onChange={(event) => onUrlChange(event.target.value)}
-                    className="min-h-12 min-w-0 flex-1 bg-transparent px-4 font-mono text-base text-[var(--color-text)] outline-none placeholder:text-[var(--color-subtle)] disabled:opacity-60"
+                    className="min-h-12 min-w-0 focus-bare flex-1 bg-transparent px-4 font-mono text-base text-[var(--color-text)] placeholder:text-[var(--color-subtle)] disabled:opacity-60"
                   />
                   <button
                     ref={runRef}

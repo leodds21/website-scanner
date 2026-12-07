@@ -137,6 +137,11 @@ input:-webkit-autofill:focus {
   outline-offset: 2px;
 }
 
+/* The home field sits in a rounded bar that shows the focus ring itself. This rule is unlayered, so it needs a rule that is too, not a Tailwind utility. */
+.focus-bare:focus-visible {
+  outline: none;
+}
+
 /* Plain selector so utilities win; [open] limits positioning to modals. */
 dialog {
   border: none;
