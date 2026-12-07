@@ -32,6 +32,17 @@
   --ring-lost: #b4c3da;
 }
 
+/* Browser autofill paints its own square background; painting over it with the field colour (and a long transition) hides it. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-field) inset;
+  box-shadow: 0 0 0 1000px var(--color-field) inset;
+  caret-color: var(--color-text);
+  transition: background-color 600000s 0s;
+}
+
 /* The home page: the same night, a step deeper and cooler, with its own action blue and ice-white
    ticks: kin to lsdias.dev, not equal. Scoped, so the report and the rest keep the base tokens. */
 .home-stage {
