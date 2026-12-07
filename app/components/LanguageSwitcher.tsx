@@ -9,7 +9,7 @@ const OPTIONS: { value: Locale; label: string; fullName: string }[] = [
   { value: "en", label: "EN", fullName: "English" },
 ];
 
-const OPTION_CLASS = "inline-flex min-h-11 items-center border-b-2 px-3 text-[13px] font-medium";
+const OPTION_CLASS = "inline-flex min-h-9 items-center rounded-full px-3.5 text-[13px] font-medium";
 
 // A plain link, not client navigation: each language has its own root layout.
 export function LanguageSwitcher({ disabled = false }: { disabled?: boolean }) {
@@ -19,7 +19,7 @@ export function LanguageSwitcher({ disabled = false }: { disabled?: boolean }) {
   const rest = pathname.replace(/^\/(pt-BR|en)(?=\/|$)/, "");
 
   return (
-    <div className="flex items-center gap-0.5">
+    <div className="flex items-center gap-0.5 rounded-full border border-[var(--color-line)] p-0.5">
       {OPTIONS.map(({ value, label, fullName }) => {
         // Appended, not an aria-label: the name must contain "PT" for voice control (WCAG 2.5.3).
         const name = (
@@ -30,7 +30,7 @@ export function LanguageSwitcher({ disabled = false }: { disabled?: boolean }) {
         );
         if (value === locale) {
           return (
-            <span key={value} aria-current="true" lang={value} className={`${OPTION_CLASS} border-[var(--color-link)] text-[var(--color-text)]`}>
+            <span key={value} aria-current="true" lang={value} className={`${OPTION_CLASS} bg-[var(--color-surface-raised)] text-[var(--color-text)]`}>
               {name}
             </span>
           );
@@ -38,7 +38,7 @@ export function LanguageSwitcher({ disabled = false }: { disabled?: boolean }) {
         // Unavailable while an analysis runs: still announced as a link, just disabled.
         if (disabled) {
           return (
-            <a role="link" key={value} aria-disabled="true" lang={value} className={`${OPTION_CLASS} border-transparent text-[var(--color-line-strong)]`}>
+            <a role="link" key={value} aria-disabled="true" lang={value} className={`${OPTION_CLASS} text-[var(--color-line-strong)]`}>
               {name}
             </a>
           );
@@ -49,7 +49,7 @@ export function LanguageSwitcher({ disabled = false }: { disabled?: boolean }) {
             href={`/${value}${rest}${search ? `?${search}` : ""}`}
             hrefLang={value}
             lang={value}
-            className={`${OPTION_CLASS} border-transparent text-[var(--color-subtle)] hover:text-[var(--color-text)]`}
+            className={`${OPTION_CLASS} text-[var(--color-subtle)] hover:text-[var(--color-text)]`}
           >
             {name}
           </a>

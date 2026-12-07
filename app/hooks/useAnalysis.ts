@@ -4,14 +4,17 @@ import type { AnalyzeReport } from "@/lib/report";
 import type { AnalyzeError } from "@/lib/analyzeError";
 import { createSseParser } from "@/lib/sse";
 import { parseAnalysisEvent } from "@/lib/analysisEvents";
+import { FINISH_MS } from "./useSmoothProgress";
 
 export type Stage = "idle" | "analyzing" | "report" | "next-step";
 
 // For a connection that stays open but stops delivering.
 const OVERALL_TIMEOUT_MS = 90_000;
 
-// Lets the bar visibly reach 100% before the report replaces it.
-const FINISH_HOLD_MS = 700;
+// Lets the progress finish its sweep to 100 before the report replaces it (it starts when the last check lands).
+const FINISH_HOLD_MS = FINISH_MS + 100;
+// An answer this fast came from the cache: there was no progress to finish, so no waiting.
+const INSTANT_ANSWER_MS = 1_500;
 
 function pause(ms: number, signal: AbortSignal): Promise<void> {
   return new Promise((resolve) => {
@@ -62,6 +65,7 @@ export function useAnalysis(initialReport: AnalyzeReport | null = null) {
     }
 
     const timeout = setTimeout(() => controller.abort(new DOMException("timeout", "TimeoutError")), OVERALL_TIMEOUT_MS);
+    const startedAt = performance.now();
     let shownPartial = false;
 
     try {
@@ -112,7 +116,7 @@ export function useAnalysis(initialReport: AnalyzeReport | null = null) {
             setCompletedSteps([...SCAN_STEPS]);
             // Already on the report (or the next step): just swap in the final data.
             const final = event.data;
-            if (!shownPartial) {
+            if (!shownPartial && performance.now() - startedAt > INSTANT_ANSWER_MS) {
               await pause(FINISH_HOLD_MS, controller.signal);
               if (controller.signal.aborted) return;
             }

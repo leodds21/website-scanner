@@ -25,7 +25,7 @@ export const homeOgAlt = (locale: Locale) => COPY[locale].alt;
 
 // The home page's dial in mid-scan: the checks that usually land first are lit,
 // PageSpeed, the longest, still out. Same ring as the app, so the preview and the page match.
-const RING = { lit: "#8ccbff", dim: "#4a6590" };
+const RING = { lit: "#cfe3ff", dim: "#3d5380" };
 const LANDED = new Set<StepKey>(["https", "securityHeaders", "metaTags", "altImages", "sitemapRobots", "brokenLinks"]);
 
 function Dial({ size }: { size: number }) {
@@ -51,7 +51,7 @@ function Dial({ size }: { size: number }) {
 export async function homeOgImage(locale: Locale) {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", padding: "72px", background: "#0b0d12", fontFamily: OG_FONT.body }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", padding: "72px", background: "#06080d", fontFamily: OG_FONT.body }}>
         <div style={{ display: "flex", flexDirection: "column", flex: 1, paddingRight: 24 }}>
           <div style={{ display: "flex", alignItems: "center", fontFamily: OG_FONT.heading, fontSize: 34, fontWeight: 600, marginBottom: 36 }}>
             <OgMark height={36} />
