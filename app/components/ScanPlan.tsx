@@ -49,26 +49,26 @@ export function ScanPlan({
       <span role="status" className="sr-only">
         {t.scanPlan.progress(doneCount, SCAN_STEPS.length)}
       </span>
-      <ol className="grid lg:grid-cols-7">
+      <ol className="grid xl:grid-cols-7">
         {SCAN_STEPS.map((key, index) => {
           const status: StepStatus = completed.has(key) ? "done" : running ? "running" : "waiting";
           const step = t.scanPlan.steps[key];
           return (
             <li
               key={key}
-              className="relative grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-baseline gap-x-3 border-b border-[var(--color-line)] px-6 py-3.5 last:border-b-0 sm:px-12 lg:flex lg:flex-col lg:items-start lg:gap-1.5 lg:border-b-0 lg:border-l lg:px-6 lg:py-6 lg:first:border-l-0"
+              className="relative grid grid-cols-[1.75rem_minmax(0,1fr)_auto] items-baseline gap-x-3 border-b border-[var(--color-line)] px-6 py-3.5 last:border-b-0 sm:px-12 xl:flex xl:flex-col xl:items-start xl:gap-1.5 xl:border-b-0 xl:border-l xl:px-6 xl:py-6 xl:first:border-l-0"
             >
               {/* Lights when the check lands: transform only, so it stays smooth. */}
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-0 top-0 hidden h-px origin-left bg-[var(--ring-lit)] transition-transform duration-700 ease-out lg:block ${status === "done" ? "scale-x-100" : "scale-x-0"}`}
+                className={`absolute inset-x-0 top-0 hidden h-px origin-left bg-[var(--ring-lit)] transition-transform duration-700 ease-out xl:block ${status === "done" ? "scale-x-100" : "scale-x-0"}`}
               />
               <span className="font-mono text-xs text-[var(--color-subtle)] tabular-nums">{String(index + 1).padStart(2, "0")}</span>
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="font-heading text-[16px] font-semibold text-[var(--color-text)]">{step.name}</span>
                 <span className="text-[13px] leading-snug text-[var(--color-muted)]">{step.description}</span>
               </span>
-              <span className="flex items-center justify-end gap-2 text-xs text-[var(--color-subtle)] lg:mt-1.5">
+              <span className="flex items-center justify-end gap-2 text-xs text-[var(--color-subtle)] xl:mt-1.5">
                 <StatusMark status={status} />
                 {t.scanPlan.status[status]}
               </span>

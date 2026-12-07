@@ -32,6 +32,7 @@ function RunningDial({ completed }: { completed: ReadonlySet<StepKey> }) {
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}
+        aria-valuetext={`${percent}%`}
         className="mt-4 font-heading text-[40px] leading-none font-semibold tracking-[-0.03em] text-[var(--color-text)] tabular-nums"
       >
         {percent}

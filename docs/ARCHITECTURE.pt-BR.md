@@ -12,8 +12,9 @@ Um único app Next.js (App Router, TypeScript). Cada idioma tem o próprio layou
 | `app/_shared/` | O que esses arquivos renderizam: layout raiz e metadados, `Scanner`, página de relatório, imagens de prévia, página de erro |
 | `app/_shared/Scanner.tsx` | A ilha cliente: formulário, progresso, relatório e próximo passo, com `<Activity>` e `<ViewTransition>` |
 | `app/hooks/useAnalysis.ts` | Inicia uma análise e lê o stream de eventos |
+| `app/hooks/useSmoothProgress.ts` | O progresso mostrado enquanto as checagens rodam: um `advanceProgress` puro (curva de relógio até 95, checagens reais contam pela sua parte, velocidade e aceleração limitadas, varredura de duração fixa até 100), mais o hook que o move a cada quadro |
 | `app/hooks/useReportLink.ts` | Mantém cada tela no histórico e o relatório no próprio endereço |
-| `app/components/` | Um componente por tela ou seção do relatório; `ReportPrintCover` é a primeira página do PDF, `LogoMark` o símbolo LD |
+| `app/components/` | Um componente por tela ou seção do relatório; `ReportPrintCover` é a primeira página do PDF, `LogoMark` o símbolo LD, `ScanDial` o dial da página inicial e `ScanPlan` a fileira de sete checagens |
 | `app/_shared/BatchPage.tsx`, `lib/batch*.ts` | Página de lote: limpeza da lista, execução, CSV |
 | `app/_shared/ogFonts.ts`, `ogMark.tsx` | Fontes e símbolo da marca para as imagens de prévia |
 | `app/i18n/` | Um dicionário por idioma, as funções que os usam, constantes de idioma |
@@ -28,7 +29,7 @@ Um único app Next.js (App Router, TypeScript). Cada idioma tem o próprio layou
 | `lib/checks/` | Um arquivo por checagem; os parsers de HTML dividem uma busca da página e os cabeçalhos dela |
 | `lib/safeFetch.ts` | O único jeito de o servidor buscar um site analisado (proteção SSRF) |
 | `lib/score.ts` | Notas, incluindo categorias ainda sendo medidas |
-| `lib/ring.ts`, `app/components/TickRing.tsx` | O anel de 100 marcações: na página inicial um arco por checagem, no relatório as categorias medidas o dividem e as marcações acesas somam a nota geral |
+| `lib/ring.ts`, `app/components/TickRing.tsx` | O anel de 100 marcações: na página inicial um arco por checagem e, durante a análise, marcações que acendem com a porcentagem, no relatório as categorias medidas o dividem e as marcações acesas somam a nota geral |
 | `lib/issues.ts`, `lib/passes.ts` | Achados, a ordem deles, e o que está certo |
 | `lib/cache.ts`, `lib/rateLimit.ts`, `lib/kv.ts` | Upstash Redis, com alternativa em memória |
 | `proxy.ts`, `lib/csp.ts` | Redirecionamento de idioma, cookie de idioma e nonce da CSP por requisição |
@@ -135,7 +136,7 @@ O líder guarda o relatório final com um ID de 10 caracteres base62 (`crypto.ge
 
 ## Impressão
 
-Imprimir um relatório gera um PDF: uma capa escura (`ReportPrintCover`, na página nomeada `cover`, de borda a borda) e depois páginas claras, com os botões de abrir e fechar escondidos e todas as seções abertas. O rodapé das páginas usa caixas de margem do `@page` (Chrome 131+; os outros navegadores deixam de fora). As páginas não têm margem lateral e o conteúdo se recua sozinho (`.print-inset`): o Chrome diagrama o documento com a largura da primeira página, então margens laterais diferentes na capa empurrariam o conteúdo para fora.
+Imprimir um relatório gera um PDF: uma capa escura (`ReportPrintCover`, na página nomeada `cover`, de borda a borda), depois uma nota em uma página e páginas claras, com os botões de abrir e fechar escondidos e todas as seções abertas. O rodapé das páginas usa caixas de margem do `@page` (Chrome 131+; os outros navegadores deixam de fora). As páginas não têm margem lateral e o conteúdo se recua sozinho (`.print-inset`): o Chrome diagrama o documento com a largura da primeira página, então margens laterais diferentes na capa empurrariam o conteúdo para fora.
 
 ## Idiomas e CSP
 

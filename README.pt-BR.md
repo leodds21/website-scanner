@@ -13,7 +13,11 @@ Cole qualquer URL pública; sem cadastro.
 
 [Arquitetura](docs/ARCHITECTURE.pt-BR.md) · [Desenvolvimento](docs/DEVELOPMENT.pt-BR.md) · [Segurança](SECURITY.pt-BR.md) · [Contribuindo](CONTRIBUTING.pt-BR.md)
 
+![A página inicial: um painel com o campo de endereço, o símbolo LD dentro de um anel de 100 marcações e as sete checagens em fila embaixo](docs/assets/home.pt-BR.png)
+
 ![Um relatório pronto: a nota geral como um anel de 100 marcações, com a explicação por categoria à esquerda, "Corrija primeiro" e os achados agrupados por gravidade à direita](docs/assets/report.pt-BR.png)
+
+<img src="docs/assets/pdf-cover.png" alt="A capa do PDF: o domínio, a data, o anel da nota e as quatro notas por categoria numa página escura" width="320">
 
 Eu avaliava sites à mão, em várias ferramentas, e depois traduzia o resultado para quem não é da área. Este app roda as mesmas checagens toda vez e explica cada ponto que tira, numa linguagem que o dono do site entende.
 
@@ -21,9 +25,10 @@ Eu avaliava sites à mão, em várias ferramentas, e depois traduzia o resultado
 
 - **Checagens próprias, mais as do Google.** HTTPS, cabeçalhos de segurança, metadados, indexação (`noindex`, regras do robots.txt), prévia em redes sociais, dados estruturados, idioma da página, conteúdo misto, favicon, texto alternativo, sitemap e links quebrados são implementados aqui; o PageSpeed Insights acrescenta as notas e auditorias do Lighthouse.
 - **Um relatório que se completa enquanto roda.** Cinco tarefas rodam juntas, cada uma com seu tempo limite. O relatório abre assim que as checagens próprias terminam (cerca de 3 s), por Server-Sent Events, e a medição do Google completa depois.
+- **Um progresso que não dá salto.** Nada aparece antes de rodar. Durante a análise, a porcentagem é uma estimativa que sobe de forma constante e só chega a 100 quando todas as checagens terminam, e então varre até o fim.
 - **Falha parcial é normal.** Um tempo esgotado ou um firewall afeta só a própria categoria, que diz por que ficou incompleta.
 - **Nota explicável e determinística.** Cada categoria é a média simples de medições com nome, e o relatório mostra quanto cada uma custou. Sem IA.
-- **Relatórios compartilháveis.** Cada relatório ganha um link próprio (`/pt-BR/report/<id>`) com imagem de prévia, guardado por 30 dias, e vira um PDF com capa na impressão.
+- **Relatórios compartilháveis.** Cada relatório ganha um link próprio (`/pt-BR/report/<id>`) com imagem de prévia, guardado por 30 dias, e vira um PDF com capa e uma nota em uma página na impressão.
 - **Análise em lote.** Com um código de acesso, uma lista de até 25 sites roda de dois em dois e sai em CSV.
 - **Uma execução por URL.** Análises iguais ao mesmo tempo dividem uma única chamada ao PageSpeed, com uma trava no Redis.
 - **URLs tratadas como entrada não confiável.** Redes privadas bloqueadas, cada redirecionamento conferido de novo, o endereço checado outra vez na conexão (DNS rebinding), tamanho de resposta limitado.
@@ -77,6 +82,8 @@ Next.js 16 (App Router, uma rota por idioma), React 19 (`<Activity>`, `<ViewTran
 **Buscar URLs escolhidas por estranhos.** Um scanner é um vetor de SSRF por natureza. Protocolo, porta e host são validados, os redirecionamentos são seguidos à mão e conferidos, e um dispatcher do undici checa o endereço resolvido na hora da conexão. Isso exige o `fetch` do próprio undici, porque o do Node rejeita o dispatcher mais novo, e por isso o Node 22.19+.
 
 **Sites que recusam robôs.** Uma página de 403 lida como HTML inventaria achados como "sem título". Recusa significa "não deu para ver", nunca "não existe". Relatórios parciais dizem o que faltou e ficam em cache por 5 minutos em vez de 6 horas.
+
+**Uma barra de progresso para uma espera que ninguém sabe.** O servidor só avisa quando uma checagem termina, e só o PageSpeed pode levar a maior parte da análise. A porcentagem segue uma curva de relógio que desacelera perto de 95, sobe quando checagens de verdade terminam, nunca mais rápido que uma velocidade fixa, e acaba numa varredura de duração fixa. Ela pode errar quanto falta, mas nunca volta e nunca dá salto. A curva é uma função pura, com testes.
 
 **Uma nota a partir de fontes diferentes.** Notas do Google, checagens sim/não e proporções viram medições de 0 a 100 numa média simples. Os pesos são iguais, não calibrados: uma descrição ausente pesa o mesmo que a nota de SEO inteira do Google.
 

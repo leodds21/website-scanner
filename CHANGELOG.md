@@ -12,6 +12,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 
 ### Added
 
+- README and docs updated for the new home page, with new screenshots (home, report, PDF cover) and a new social preview image
+
 - A daily health check (`/api/health`, GitHub Actions) writes to Redis, so Upstash doesn't archive the database for inactivity, and fails with an email from GitHub when Redis is down or its token is read-only
 
 ## [1.0.0] - 2026-12-03
