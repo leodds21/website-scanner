@@ -28,6 +28,7 @@ Um único app Next.js (App Router, TypeScript). Cada idioma tem o próprio layou
 | `lib/checks/` | Um arquivo por checagem; os parsers de HTML dividem uma busca da página e os cabeçalhos dela |
 | `lib/safeFetch.ts` | O único jeito de o servidor buscar um site analisado (proteção SSRF) |
 | `lib/score.ts` | Notas, incluindo categorias ainda sendo medidas |
+| `lib/ring.ts`, `app/components/TickRing.tsx` | O anel de 100 marcações: na página inicial um arco por checagem, no relatório as categorias medidas o dividem e as marcações acesas somam a nota geral |
 | `lib/issues.ts`, `lib/passes.ts` | Achados, a ordem deles, e o que está certo |
 | `lib/cache.ts`, `lib/rateLimit.ts`, `lib/kv.ts` | Upstash Redis, com alternativa em memória |
 | `proxy.ts`, `lib/csp.ts` | Redirecionamento de idioma, cookie de idioma e nonce da CSP por requisição |

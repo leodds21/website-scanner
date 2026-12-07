@@ -28,6 +28,7 @@ One Next.js app (App Router, TypeScript). Each language has its own root layout;
 | `lib/checks/` | One file per check; HTML parsers share one page fetch and its headers |
 | `lib/safeFetch.ts` | The only way the server fetches an analyzed site (SSRF guard) |
 | `lib/score.ts` | Scores, including categories still being measured |
+| `lib/ring.ts`, `app/components/TickRing.tsx` | The ring of 100 ticks: on the home page one arc per check, on the report the measured categories share it and the lit ticks add up to the overall score |
 | `lib/issues.ts`, `lib/passes.ts` | Findings, their ranking, and what passed |
 | `lib/cache.ts`, `lib/rateLimit.ts`, `lib/kv.ts` | Upstash Redis, with an in-memory fallback |
 | `proxy.ts`, `lib/csp.ts` | Locale redirect, locale cookie and per-request CSP nonce |
