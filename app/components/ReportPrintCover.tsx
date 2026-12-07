@@ -25,14 +25,14 @@ export function ReportPrintCover({ report, checkedAt, unfinished }: { report: An
         <LogoMark size={30} />
         <span>
           lsdias<span className="text-[var(--color-link)]">.dev</span>{" "}
-          <span className="font-mono text-sm font-normal text-[var(--color-subtle)]">/ scanner</span>
+          <span className="text-sm font-normal text-[var(--color-subtle)]">/ scanner</span>
         </span>
       </div>
 
       <div className="relative flex flex-col gap-5">
         <p className="font-heading text-[56px] leading-[0.95] font-semibold tracking-[-0.04em] break-all text-[var(--color-text)]">{report.domain}</p>
         {checkedAt && (
-          <p className="font-mono text-sm text-[var(--color-muted)]">
+          <p className="text-sm text-[var(--color-muted)]">
             {t.coverAnalyzedOn} {checkedAt}
           </p>
         )}
@@ -40,7 +40,7 @@ export function ReportPrintCover({ report, checkedAt, unfinished }: { report: An
 
       <div className="relative flex flex-col gap-8">
         <div className="flex items-center gap-10">
-          <TickRing ticks={ring.ticks} segments={ring.segments} reveal={false} className="w-[78mm] shrink-0">
+          <TickRing ticks={ring.ticks} segments={ring.segments} reveal={false} className="w-[78mm] max-w-[78mm] shrink-0">
             <span className="font-heading text-[88px] leading-[0.85] font-semibold tracking-[-0.045em] text-[var(--color-text)]">
               {noScore ? "--" : report.score.overall}
             </span>
@@ -68,10 +68,10 @@ export function ReportPrintCover({ report, checkedAt, unfinished }: { report: An
           })}
         </ul>
 
-        <div className="flex items-end justify-between gap-6 border-t border-[var(--color-line)] pt-5 font-mono text-xs text-[var(--color-subtle)]">
+        <div className="flex items-end justify-between gap-6 border-t border-[var(--color-line)] pt-5 text-xs text-[var(--color-subtle)]">
           {reportUrl ? (
             <span>
-              {t.coverReportLink}: <span className="text-[var(--color-link)]">{reportUrl}</span>
+              {t.coverReportLink}: <span className="font-mono text-[var(--color-link)]">{reportUrl}</span>
             </span>
           ) : (
             <span />
