@@ -315,7 +315,7 @@ export const ptBR: Dictionary = {
       description: "Sem um rótulo, quem usa leitor de tela não sabe o que preencher em cada campo.",
     }),
     "broken-links": (params) => ({
-      title: `${params?.broken} de ${params?.checked} links testados na home estão quebrados.`,
+      title: `${params?.broken} de ${params?.checked} links testados na home ${params?.broken === 1 ? "está quebrado" : "estão quebrados"}.`,
       description: "Um link quebrado é um beco sem saída pra quem clicou, e um sinal ruim pro Google sobre a manutenção do site.",
     }),
     noindex: (params) => ({

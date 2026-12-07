@@ -159,3 +159,12 @@ describe("scoreComponent", () => {
     expect(ptBR.scoreComponent.links(100)).toBe("Links da home funcionando: 100%");
   });
 });
+
+describe("broken links title", () => {
+  it("agrees with one broken link, and with several", () => {
+    expect(translateIssue(ptBR, "broken-links", { broken: 1, checked: 4 }).title).toBe("1 de 4 links testados na home está quebrado.");
+    expect(translateIssue(ptBR, "broken-links", { broken: 2, checked: 8 }).title).toBe("2 de 8 links testados na home estão quebrados.");
+    expect(translateIssue(en, "broken-links", { broken: 1, checked: 4 }).title).toBe("1 of 4 links tested on the homepage is broken.");
+    expect(translateIssue(en, "broken-links", { broken: 2, checked: 8 }).title).toBe("2 of 8 links tested on the homepage are broken.");
+  });
+});
