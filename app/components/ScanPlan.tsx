@@ -1,90 +1,55 @@
 "use client";
 
+import { useState } from "react";
+import { LogoMark } from "./LogoMark";
+import { TickRing } from "./TickRing";
 import { useLanguage } from "@/app/i18n/LanguageContext";
 import { useSmoothProgress } from "@/app/hooks/useSmoothProgress";
+import { STEP_WEIGHT, scanRing } from "@/lib/ring";
 import { SCAN_STEPS, type StepKey } from "@/lib/scanSteps";
-
-// Relative duration of each check: PageSpeed is most of the wait.
-const STEP_WEIGHT: Record<StepKey, number> = {
-  https: 7,
-  securityHeaders: 3,
-  metaTags: 8,
-  altImages: 4,
-  sitemapRobots: 8,
-  brokenLinks: 10,
-  pagespeed: 60,
-};
-const TOTAL_WEIGHT = SCAN_STEPS.reduce((sum, key) => sum + STEP_WEIGHT[key], 0);
 
 type StepStatus = "waiting" | "running" | "done";
 
-// How far apart the idle wave reaches each row, top to bottom.
-const IDLE_WAVE_STEP_S = 0.28;
-
-function StatusMark({ status, index }: { status: StepStatus; index: number }) {
+function StatusMark({ status }: { status: StepStatus }) {
   if (status === "done") {
-    // Plays once, when the check lands (this branch mounts then).
     return (
-      <span aria-hidden="true" className="relative inline-flex">
-        <span className="scan-ping" />
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          className="text-[var(--color-severity-ok)]"
-        >
-          <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-[var(--color-severity-ok)]">
+        <path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     );
   }
-  if (status === "running") {
-    return <span aria-hidden="true" className="pulse-dot h-2 w-2 rounded-full bg-[var(--color-link)]" />;
-  }
-  return (
-    <span
-      aria-hidden="true"
-      className="idle-wave h-2 w-2 rounded-full border border-[var(--color-line-strong)]"
-      style={{ animationDelay: `${index * IDLE_WAVE_STEP_S}s` }}
-    />
-  );
+  if (status === "running") return <span aria-hidden="true" className="pulse-dot h-2 w-2 rounded-full bg-[var(--color-link)]" />;
+  return <span aria-hidden="true" className="h-2 w-2 rounded-full border border-[var(--color-line-strong)]" />;
 }
 
-// Shown before a run too, so the panel keeps its height when one starts.
-function ScanProgress({ percent, live = false }: { percent: number; live?: boolean }) {
+// Never 100 before the server says it's done.
+function ProgressReadout({ percent }: { percent: number }) {
   const { t } = useLanguage();
-  // Never 100 before the server says it's done.
   const shown = Math.floor(percent);
-
   return (
-    <div
+    <span
       role="progressbar"
       aria-label={t.scanPlan.progressLabel}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={shown}
-      className="border-t border-[var(--color-line)]"
+      className="mt-3 font-mono text-sm text-[var(--color-muted)] tabular-nums"
     >
-      <div className="flex items-baseline justify-between px-5 py-2.5">
-        <span className="font-mono text-xs text-[var(--color-subtle)]">{t.scanPlan.progressLabel}</span>
-        <span className="font-mono text-sm text-[var(--color-text)] tabular-nums">{shown}%</span>
-      </div>
-      <div className="h-[3px] overflow-hidden rounded-b-lg bg-[var(--color-line)]">
-        <div className={`progress-fill${live ? " is-live" : ""}`} style={{ width: `${percent}%` }} />
-      </div>
-    </div>
+      {shown}%
+    </span>
   );
 }
 
 // Mounted per run: the smoothing creeps on its own, and each run starts at 0%.
-function LiveScanProgress({ realPercent }: { realPercent: number }) {
-  return <ScanProgress percent={useSmoothProgress(realPercent)} live />;
+function LiveProgressReadout({ realPercent }: { realPercent: number }) {
+  return <ProgressReadout percent={useSmoothProgress(realPercent)} />;
 }
 
-// The checks listed up front, then marked done as each step event arrives.
+/**
+ * The checks as the LD dial from lsdias.dev: 100 ticks around the mark, one
+ * arc per check sized by its usual share of the wait. Arcs breathe while their
+ * check runs and light when it lands, so the ring is the progress bar.
+ */
 export function ScanPlan({
   running,
   completedSteps,
@@ -95,58 +60,63 @@ export function ScanPlan({
   ref?: React.Ref<HTMLElement>;
 }) {
   const { t } = useLanguage();
+  const [focus, setFocus] = useState<StepKey | null>(null);
   const completed = new Set(completedSteps);
   const doneCount = SCAN_STEPS.filter((key) => completed.has(key)).length;
-  const realPercent = (SCAN_STEPS.reduce((sum, key) => sum + (completed.has(key) ? STEP_WEIGHT[key] : 0), 0) / TOTAL_WEIGHT) * 100;
+  const realPercent = SCAN_STEPS.reduce((sum, key) => sum + (completed.has(key) ? STEP_WEIGHT[key] : 0), 0);
+  const ring = scanRing(completed);
+  const waiting = new Set(running ? SCAN_STEPS.filter((key) => !completed.has(key)) : []);
 
   return (
     <section
       ref={ref}
       aria-labelledby="scan-plan-heading"
-      className="flex min-w-0 scroll-mt-4 flex-col rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)]"
+      data-state={running ? "running" : "idle"}
+      className="grid min-w-0 scroll-mt-4 items-center gap-8 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-10"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--color-line)] px-5 py-3.5">
-        <h2 id="scan-plan-heading" className="font-mono text-xs font-medium tracking-[0.16em] text-[var(--color-label)] uppercase">
-          {t.scanPlan.heading}
-        </h2>
-        {/* One region for the plan, so rows don't each announce their status. */}
-        <span role="status" className="font-mono text-xs text-[var(--color-subtle)]">
-          {t.scanPlan.progress(doneCount, SCAN_STEPS.length)}
-        </span>
+      <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[480px]">
+        <TickRing ticks={ring.ticks} segments={ring.segments} focus={focus} waiting={waiting} onSegmentPointer={setFocus} reveal={false}>
+          <LogoMark size={64} />
+          {running ? <LiveProgressReadout realPercent={realPercent} /> : <ProgressReadout percent={0} />}
+        </TickRing>
+        {/* Before a run, one point of light circles the dial, as on the portfolio's opening. */}
+        {!running && doneCount === 0 && <span aria-hidden="true" className="ring-orbit" />}
       </div>
 
-      <div className="relative flex flex-1 flex-col">
-        <ol className="flex flex-1 flex-col py-1">
-          {SCAN_STEPS.map((key, index) => {
+      <div className="flex min-w-0 flex-col">
+        <div className="flex items-baseline justify-between gap-3 border-b border-[var(--color-line)] pb-3">
+          <h2 id="scan-plan-heading" className="text-[17px] font-semibold text-[var(--color-text)]">
+            {t.scanPlan.heading}
+          </h2>
+          {/* One region for the plan, so rows don't each announce their status. */}
+          <span role="status" className="font-mono text-xs text-[var(--color-subtle)] tabular-nums">
+            {t.scanPlan.progress(doneCount, SCAN_STEPS.length)}
+          </span>
+        </div>
+        <ol className="flex flex-col">
+          {SCAN_STEPS.map((key) => {
             const status: StepStatus = completed.has(key) ? "done" : running ? "running" : "waiting";
             const step = t.scanPlan.steps[key];
             return (
               <li
                 key={key}
-                className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5 border-b border-[var(--color-line)]/60 px-5 py-3 last:border-b-0 sm:grid-cols-[1.5rem_9rem_minmax(0,1fr)_auto]"
+                onPointerEnter={() => setFocus(key)}
+                onPointerLeave={() => setFocus(null)}
+                className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 border-b border-[var(--color-line)]/60 py-2.5 transition-colors last:border-b-0 ${focus === key ? "text-[var(--color-text)]" : ""}`}
               >
-                <span className="font-mono text-xs text-[var(--color-subtle)]">{String(index + 1).padStart(2, "0")}</span>
-                <span className="font-mono text-sm text-[var(--color-text)]">{step.name}</span>
-                <span className="col-start-2 row-start-2 text-[13px] text-[var(--color-subtle)] sm:col-start-3 sm:row-start-1">
-                  {step.description}
+                <span className="min-w-0">
+                  <span className="block text-[15px] font-medium text-[var(--color-text)]">{step.name}</span>
+                  <span className="block text-[13px] text-[var(--color-subtle)]">{step.description}</span>
                 </span>
-                <span className="col-start-3 row-start-1 flex items-center justify-end gap-2 font-mono text-xs text-[var(--color-subtle)] sm:col-start-4">
-                  <StatusMark status={status} index={index} />
+                <span className="flex items-center justify-end gap-2 font-mono text-xs text-[var(--color-subtle)]">
+                  <StatusMark status={status} />
                   {t.scanPlan.status[status]}
                 </span>
               </li>
             );
           })}
         </ol>
-
-        {running && (
-          <div aria-hidden="true" className="scan-overlay">
-            <div className="scan-sweep" />
-          </div>
-        )}
       </div>
-
-      {running ? <LiveScanProgress realPercent={realPercent} /> : <ScanProgress percent={0} />}
     </section>
   );
 }
