@@ -36,7 +36,7 @@ export function TopIssues({ issues, score, provisional = false }: { issues: Issu
             return (
               <li
                 key={issue.code}
-                className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-b border-[var(--color-line)] px-5 py-5 last:border-b-0 sm:grid-cols-[3.25rem_minmax(0,1fr)] sm:px-7 sm:py-6"
+                className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-b border-[var(--color-line)] px-5 py-5 last:border-b-0 sm:grid-cols-[3.25rem_minmax(0,1fr)] sm:px-7 sm:py-6 print:py-3.5"
               >
                 <span className="font-heading text-[30px] leading-none font-semibold tracking-[-0.03em] text-[var(--color-link)] tabular-nums sm:text-[36px]">
                   {index + 1}

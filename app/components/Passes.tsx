@@ -23,7 +23,7 @@ export function Passes({ passes: all, open }: { passes: Pass[]; open: boolean })
           {passes.map((pass) => (
             <li
               key={pass.code}
-              className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[var(--color-line)] px-5 py-3.5 last:border-b-0 sm:px-7"
+              className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[var(--color-line)] px-5 py-3.5 last:border-b-0 sm:px-7 print:py-2"
             >
               <span className="flex items-baseline gap-2.5 text-[15px] text-[var(--color-body)]">
                 <CheckIcon size={14} strokeWidth={2.5} className="shrink-0 translate-y-0.5 text-[var(--color-severity-ok)]" />

@@ -154,7 +154,8 @@ function CategoryRow({
           <SeverityMark kind={severity} />
           {t.categories[category]}
         </span>
-        <span className={`font-mono text-[17px] tabular-nums ${SEVERITY_TEXT[severity]}`}>
+        {/* A score is a number (mono); "não medido" is a word. */}
+        <span className={`text-[17px] tabular-nums ${result.score === null ? "" : "font-mono"} ${SEVERITY_TEXT[severity]}`}>
           {result.score === null ? <span className="text-[13px]">{t.severity[severity]}</span> : result.score}
           {result.score !== null && <span className="sr-only"> · {t.severity[result.severity]}</span>}
         </span>
@@ -218,7 +219,7 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
   return (
     <aside
       aria-label={t.overallScore}
-      className="@container flex flex-col gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 sm:p-6 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:overscroll-contain print:max-h-none print:overflow-visible print:rounded-lg"
+      className="@container flex flex-col gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 sm:p-6 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:overscroll-contain print:max-h-none print:gap-3 print:overflow-visible print:rounded-lg print:break-inside-avoid print:p-4"
     >
       <TickRing
         ticks={ring.ticks}
@@ -228,7 +229,7 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
         ownerColor={lostTone(focusOwner)}
         onSegmentPointer={(key) => setHover(key ? { category: key, owner: null } : null)}
         onSegmentSelect={togglePin}
-        className="mx-auto max-w-[280px]"
+        className="mx-auto max-w-[280px] print:max-w-[56mm]"
       >
         {focus !== null && focusedScore !== null ? (
           <>
@@ -246,7 +247,7 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
               {noScore ? <span aria-hidden="true">--</span> : overall}
             </span>
             <span className="mt-2 font-mono text-xs text-[var(--color-subtle)]">/100</span>
-            <span className={`mt-2 text-[15px] font-semibold ${SEVERITY_TEXT[overallSeverity]}`}>{label}</span>
+            <span className={`mt-2 text-[15px] font-semibold print:mt-1 print:text-[11px] ${SEVERITY_TEXT[overallSeverity]}`}>{label}</span>
           </>
         )}
       </TickRing>

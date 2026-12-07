@@ -347,6 +347,28 @@ test.describe("report", () => {
     await expect(cover).toBeHidden();
   });
 
+  test("prints the ring the right way round, and the cover's ring at its own size", async ({ page }) => {
+    await mockAnalysis(page, withId(REPORT_WITH_FINDINGS));
+    await analyze(page, "exemplo.com.br");
+    await expect(page.getByRole("complementary", { name: "Nota geral" })).toBeVisible();
+    await page.emulateMedia({ media: "print" });
+
+    // On white paper the lit ticks must be the strong ones: dark ink for points kept, pale for lost.
+    const [lit, dim] = await page.evaluate(() => {
+      const probe = document.querySelector<HTMLElement>('aside[aria-label="Nota geral"]')!;
+      const value = (name: string) => getComputedStyle(probe).getPropertyValue(name).trim();
+      return [value("--ring-lit"), value("--ring-dim")];
+    });
+    const brightness = (hex: string) => [1, 3, 5].reduce((sum, i) => sum + parseInt(hex.slice(i, i + 2), 16), 0);
+    expect(brightness(lit)).toBeLessThan(brightness(dim));
+
+    // The cover's ring is ~78 mm (295 px), not the width of the page: its label stays on the paper.
+    const cover = page.locator(".report-cover");
+    await expect(cover).toBeVisible();
+    const ring = await cover.locator("svg").nth(1).boundingBox();
+    expect(ring!.width).toBeLessThan(320);
+  });
+
   test("prints a clean copy, with every section open and no buttons", async ({ page }) => {
     await mockAnalysis(page, REPORT_WITH_FINDINGS);
     await analyze(page, "exemplo.com.br");
