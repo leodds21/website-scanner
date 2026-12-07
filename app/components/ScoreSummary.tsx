@@ -1,56 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ToggleSummary } from "./Chrome";
 import { SEVERITY_TEXT, SeverityMark } from "./SeverityMark";
+import { TickRing } from "./TickRing";
 import { useLanguage } from "@/app/i18n/LanguageContext";
 import { translateScoreComponent } from "@/app/i18n/translate";
 import type { CategoryKey, Dictionary } from "@/app/i18n/types";
 import type { AnalyzeReport } from "@/lib/report";
 import type { IssueSeverity } from "@/lib/issues";
-import type { CategoryScore, ScoreComponent, Severity } from "@/lib/score";
+import { scoreRing } from "@/lib/ring";
+import type { CategoryScore, ScoreComponent, ScoreComponentKey, Severity } from "@/lib/score";
 
 const CATEGORY_KEYS: CategoryKey[] = ["performance", "seo", "accessibility", "security"];
 
-const SEGMENTS = 10;
-
-const SEGMENT_FILL: Record<Severity, string> = {
-  ok: "bg-[var(--color-severity-ok)]",
-  atencao: "bg-[var(--color-severity-atencao)]",
-  critico: "bg-[var(--color-severity-critico)]",
-  indisponivel: "bg-[var(--color-line-strong)]",
-  pendente: "bg-[var(--color-line-strong)]",
-};
-
-export function ScoreMeter({ score, severity }: { score: number; severity: Severity }) {
-  const [filled, setFilled] = useState(false);
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setFilled(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-
-  return (
-    <div aria-hidden="true" className="grid grid-cols-10 gap-[3px]">
-      {Array.from({ length: SEGMENTS }, (_, index) => {
-        const share = Math.min(Math.max(score / 10 - index, 0), 1);
-        const lit = filled && share > 0;
-        return (
-          <span
-            key={index}
-            className={`h-[5px] transition-colors duration-300 ${lit ? SEGMENT_FILL[severity] : "bg-[var(--color-line)]"}`}
-            style={{ transitionDelay: `${index * 45}ms`, opacity: lit && share < 1 ? 0.45 : 1 }}
-          />
-        );
-      })}
-    </div>
-  );
-}
+// Lost ticks of the category in focus, and the one measurement pointed at.
+const lostTone = (focusOwner: ScoreComponentKey | null) => (owner: ScoreComponentKey) =>
+  owner === focusOwner ? "var(--color-text)" : "var(--ring-lost)";
 
 // Not a table, so it still reads at 320px.
-function BreakdownLine({ label, value, total = false }: { label: string; value: string; total?: boolean }) {
+function BreakdownLine({
+  label,
+  value,
+  total = false,
+  onPoint,
+}: {
+  label: string;
+  value: string;
+  total?: boolean;
+  onPoint?: (pointing: boolean) => void;
+}) {
   return (
     <div
-      className={`flex items-baseline justify-between gap-3 py-1.5 ${total ? "font-semibold text-[var(--color-text)]" : "border-b border-[var(--color-line)]/70"}`}
+      onPointerEnter={onPoint && (() => onPoint(true))}
+      onPointerLeave={onPoint && (() => onPoint(false))}
+      className={`flex items-baseline justify-between gap-3 py-1.5 ${total ? "font-semibold text-[var(--color-text)]" : "border-b border-[var(--color-line)]/70"} ${onPoint ? "hover:text-[var(--color-text)]" : ""}`}
     >
       <dt className="min-w-0">{label}</dt>
       <dd className="shrink-0 font-mono tabular-nums">{value}</dd>
@@ -59,7 +43,15 @@ function BreakdownLine({ label, value, total = false }: { label: string; value: 
 }
 
 // A single-measurement score names its source instead of showing 100 minus something.
-function ScoreBreakdown({ score, components }: { score: number; components: ScoreComponent[] }) {
+function ScoreBreakdown({
+  score,
+  components,
+  onPointComponent,
+}: {
+  score: number;
+  components: ScoreComponent[];
+  onPointComponent: (key: ScoreComponentKey | null) => void;
+}) {
   const { t } = useLanguage();
 
   if (components.length === 1) {
@@ -84,6 +76,7 @@ function ScoreBreakdown({ score, components }: { score: number; components: Scor
             key={component.key}
             label={translateScoreComponent(t, component)}
             value={component.lost > 0 ? `−${component.lost}` : "0"}
+            onPoint={component.lost > 0 ? (pointing) => onPointComponent(pointing ? component.key : null) : undefined}
           />
         ))}
         <BreakdownLine label={t.scoreBreakdownTotal} value={String(score)} total />
@@ -97,12 +90,18 @@ function CategoryRow({
   result,
   loadSeconds,
   stopped,
+  focused,
+  onFocusChange,
+  onPointComponent,
 }: {
   category: CategoryKey;
   result: CategoryScore;
   loadSeconds?: number;
   // Google's measurement ended without a result: nothing is still coming.
   stopped: boolean;
+  focused: boolean;
+  onFocusChange: (focused: boolean) => void;
+  onPointComponent: (key: ScoreComponentKey | null) => void;
 }) {
   const { t } = useLanguage();
   const severity = stopped && result.severity === "pendente" ? "indisponivel" : result.severity;
@@ -123,16 +122,23 @@ function CategoryRow({
             : loadSeconds !== undefined
               ? t.loadTime(loadSeconds)
               : null;
+  const onRing = result.score !== null;
 
   return (
-    <li className="border-b border-[var(--color-line)] py-3">
+    <li
+      onPointerEnter={onRing ? () => onFocusChange(true) : undefined}
+      onPointerLeave={onRing ? () => onFocusChange(false) : undefined}
+      onFocus={onRing ? () => onFocusChange(true) : undefined}
+      onBlur={onRing ? (event) => !event.currentTarget.contains(event.relatedTarget) && onFocusChange(false) : undefined}
+      className={`rounded-lg px-3 py-2.5 transition-colors ${focused ? "bg-[var(--color-surface-raised)]" : ""}`}
+    >
       <div className="flex items-center justify-between gap-3">
-        <span className="flex items-center gap-2.5 text-[15px] text-[var(--color-body)]">
+        <span className="flex items-center gap-2.5 text-[15px] font-medium text-[var(--color-text)]">
           <SeverityMark kind={severity} />
           {t.categories[category]}
         </span>
-        <span className={`font-mono text-[15px] ${SEVERITY_TEXT[severity]}`}>
-          {result.score === null ? t.severity[severity] : result.score}
+        <span className={`font-mono text-[17px] tabular-nums ${SEVERITY_TEXT[severity]}`}>
+          {result.score === null ? <span className="text-[13px]">{t.severity[severity]}</span> : result.score}
           {result.score !== null && <span className="sr-only"> · {t.severity[result.severity]}</span>}
         </span>
       </div>
@@ -140,7 +146,7 @@ function CategoryRow({
       {result.score !== null && (
         <details className="pl-[18px]">
           <ToggleSummary className="inline-flex min-h-10 text-xs">{t.scoreBreakdownToggle}</ToggleSummary>
-          <ScoreBreakdown score={result.score} components={result.components} />
+          <ScoreBreakdown score={result.score} components={result.components} onPointComponent={onPointComponent} />
         </details>
       )}
     </li>
@@ -161,8 +167,16 @@ export function overallLabel(t: Dictionary, severity: Severity): string {
   return severity === "critico" ? t.scoreLabelCritical : t.scoreLabelAttention;
 }
 
+/**
+ * The overall score as 100 ticks around its number: each measured category
+ * owns an equal arc and lights in proportion to its score, so the lit ticks
+ * are the score. Pointing at a category shows where its points went.
+ */
 export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeReport; unfinished?: boolean }) {
   const { t } = useLanguage();
+  const [focus, setFocus] = useState<CategoryKey | null>(null);
+  const [focusOwner, setFocusOwner] = useState<ScoreComponentKey | null>(null);
+
   const measuredScores = CATEGORY_KEYS.map((key) => report.score[key].score).filter((score): score is number => score !== null);
   const measured = measuredScores.length;
 
@@ -174,27 +188,50 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
   // A report where nothing could be measured, or whose Google measurement never came, has no overall score.
   const { severity: overallSeverity, noScore } = overallShown(report, unfinished);
   const label = overallLabel(t, overallSeverity);
+  const ring = scoreRing(report.score);
+  const focusedScore = focus === null ? null : report.score[focus].score;
 
   return (
     <aside
       aria-label={t.overallScore}
-      className="@container relative flex flex-col gap-7 overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] p-6 sm:p-7 lg:sticky lg:top-6 print:rounded-lg"
+      className="@container flex flex-col gap-6 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 sm:p-7 lg:sticky lg:top-6 print:rounded-lg"
     >
-      <span aria-hidden="true" className="brand-rule absolute inset-x-0 top-0 h-[3px]" />
-      <div className="flex flex-col gap-2.5">
-        <span className="font-mono text-[11px] tracking-[0.18em] text-[var(--color-label)] uppercase">{t.overallScore}</span>
-        <div className="flex items-baseline gap-2">
-          <span
-            className={`font-heading text-[84px] leading-[0.9] font-medium tracking-[-0.05em] ${noScore ? "text-[var(--color-line-strong)]" : "text-[var(--color-text)]"}`}
-          >
-            {noScore ? <span aria-hidden="true">--</span> : overall}
-          </span>
-          <span className="font-mono text-sm text-[var(--color-subtle)]">/100</span>
-        </div>
-        <ScoreMeter score={overall} severity={overallSeverity} />
-        <p className={`text-base font-semibold ${SEVERITY_TEXT[overallSeverity]}`}>{label}</p>
+      <TickRing
+        ticks={ring.ticks}
+        segments={ring.segments}
+        focus={focus}
+        focusOwner={focusOwner}
+        ownerColor={lostTone(focusOwner)}
+        onSegmentPointer={(key) => {
+          setFocus(key);
+          setFocusOwner(null);
+        }}
+        className="mx-auto max-w-[340px]"
+      >
+        {focus !== null && focusedScore !== null ? (
+          <>
+            <span className="font-heading text-[clamp(56px,16cqw,76px)] leading-[0.9] font-semibold tracking-[-0.04em] text-[var(--color-text)] tabular-nums">
+              {focusedScore}
+            </span>
+            <span className="mt-2 text-[13px] text-[var(--color-muted)]">{t.categories[focus]}</span>
+            <span className="text-[13px] text-[var(--color-subtle)]">{t.ringPointsLost(100 - focusedScore)}</span>
+          </>
+        ) : (
+          <>
+            <span
+              className={`font-heading text-[clamp(64px,19cqw,92px)] leading-[0.9] font-semibold tracking-[-0.045em] tabular-nums ${noScore ? "text-[var(--color-line-strong)]" : "text-[var(--color-text)]"}`}
+            >
+              {noScore ? <span aria-hidden="true">--</span> : overall}
+            </span>
+            <span className="mt-2 font-mono text-xs text-[var(--color-subtle)]">/100</span>
+            <span className={`mt-2 text-[15px] font-semibold ${SEVERITY_TEXT[overallSeverity]}`}>{label}</span>
+          </>
+        )}
+      </TickRing>
+
+      <div className="flex flex-col gap-1.5 text-center">
         {summary.length > 0 && (
-          <p className="text-[13px] text-[var(--color-subtle)]">
+          <p className="text-[13px] text-[var(--color-muted)]">
             {summary.map((part, index) => (
               <span key={part} className="whitespace-nowrap">
                 {index > 0 && " · "}
@@ -206,10 +243,11 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
         {!noScore && measured < CATEGORY_KEYS.length && (
           <p className="text-xs leading-snug text-[var(--color-subtle)]">{t.coverageNote(measured)}</p>
         )}
+        {!noScore && measured > 1 && <p className="text-xs text-[var(--color-subtle)] print:hidden">{t.ringHint}</p>}
       </div>
 
       {/* Two columns when the panel is wide (full-width on tablets), one in the desktop sidebar. */}
-      <ul className="grid border-t border-[var(--color-line)] @[34rem]:grid-cols-2 @[34rem]:gap-x-8">
+      <ul className="grid gap-1 border-t border-[var(--color-line)] pt-3 @[34rem]:grid-cols-2 @[34rem]:gap-x-4">
         {CATEGORY_KEYS.map((key) => (
           <CategoryRow
             key={key}
@@ -217,6 +255,15 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
             result={report.score[key]}
             loadSeconds={key === "performance" ? report.loadSeconds : undefined}
             stopped={unfinished}
+            focused={focus === key}
+            onFocusChange={(on) => {
+              setFocus(on ? key : null);
+              setFocusOwner(null);
+            }}
+            onPointComponent={(component) => {
+              setFocus(key);
+              setFocusOwner(component);
+            }}
           />
         ))}
       </ul>

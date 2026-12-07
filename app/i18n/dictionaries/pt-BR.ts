@@ -61,6 +61,8 @@ export const ptBR: Dictionary = {
     ],
   },
   overallScore: "Nota geral",
+  ringPointsLost: (points) => (points === 0 ? "nada perdido" : points === 1 ? "perdeu 1 ponto" : `perdeu ${points} pontos`),
+  ringHint: "Cada marcação acesa é um ponto da nota. Passe o mouse numa categoria para ver onde os pontos se perderam.",
   scoreLabelOk: "Está bem",
   scoreLabelAttention: "Precisa de atenção",
   scoreLabelCritical: "Tem problemas sérios",
@@ -130,7 +132,6 @@ export const ptBR: Dictionary = {
   blockedNote:
     "Este site recusa ferramentas automáticas, por isso algumas partes não puderam ser medidas. Isso não quer dizer que ele tenha problema: muitos sites bloqueiam robôs por segurança.",
   manualAnalysisButton: "Pedir análise manual",
-  manualKicker: "Análise manual",
   manualHeadline: "Dá pra olhar esse site de perto, sem depender de robô.",
   manualBody:
     "Como o site bloqueou a análise automática, posso revisar ele direto no navegador e te mandar o que encontrar.",
@@ -175,8 +176,6 @@ export const ptBR: Dictionary = {
   newAnalysis: "Nova análise",
   reportCta: "Salve ou repasse o relatório.",
   reportCtaBody: "O PDF leva tudo o que está nesta página, e o link fica no ar por 30 dias. Quem cuida do site pode começar pelos itens de \"Corrija primeiro\", que já estão na ordem do que mais pesa.",
-  reportEyebrow: "Relatório de diagnóstico",
-  reportSections: { priority: "Prioridade", findings: "Achados", passes: "Acertos" },
   coverAnalyzedOn: "Analisado em",
   coverReportLink: "Relatório online",
   printButton: "Imprimir ou salvar PDF",
@@ -186,7 +185,6 @@ export const ptBR: Dictionary = {
   nextStepButtonClean: "Falar sobre o site →",
   cleanHeadline: "O site passou em todas as checagens.",
   cleanBody: "Uma análise automática não vê tudo: texto, design e navegação ficam de fora. Se tiver dúvida sobre alguma checagem ou quiser comentar o resultado, pode escrever.",
-  nextStepKicker: "Próximo passo",
   nextStepHeadline: "Por onde começar a correção.",
   nextStepBody: "Nem todo problema pesa igual. Estes são os que mais mudam o resultado, com o que fazer em cada um.",
   recommendationsHeading: "O que pode ser feito",
