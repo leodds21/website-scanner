@@ -8,6 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [Sem
 
 - New visual identity, closer to lsdias.dev and without the generic dark-tool look: the overall score is a ring of 100 ticks where the lit ones add up to the score and the dark ones show which measurement lost each point; the home page shows the LD mark inside the same ring, which fills arc by arc as each check finishes; Familjen Grotesk and Onest replace Space Grotesk and Manrope; the labels above headings, section numbers and grid backgrounds are gone
 - The PDF cover and the link preview image carry the ring
+- Home page redone as one framed panel on a darker palette; no percentage before a run, and while running it rises steadily instead of jumping
 
 ### Added
 
