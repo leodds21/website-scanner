@@ -13,7 +13,11 @@ Paste any public URL; no account needed.
 
 [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
+![The home page: a framed panel with the address field, the LD mark inside a ring of 100 ticks, and the seven checks in a row underneath](docs/assets/home.png)
+
 ![A completed report: the overall score as a ring of 100 ticks with a per-category breakdown on the left, "Fix these first" and findings grouped by severity on the right](docs/assets/report.png)
+
+<img src="docs/assets/pdf-cover.png" alt="The PDF cover: the domain, the date, the score ring and the four category scores on a dark page" width="320">
 
 I used to check sites by hand across several tools and then translate the results for people who aren't technical. This app runs the same checks every time and explains every point it takes off, in terms the site's owner can follow.
 
@@ -21,9 +25,10 @@ I used to check sites by hand across several tools and then translate the result
 
 - **Own checks plus Google's.** HTTPS, security headers, metadata, indexing (`noindex`, robots.txt rules), social preview, structured data, page language, mixed content, favicon, alt text, sitemap and broken links are implemented here; PageSpeed Insights adds Lighthouse scores and audits.
 - **A report that fills in as it runs.** Five tasks run in parallel with their own timeouts. The report opens as soon as the scanner's own checks finish (about 3 s), streamed over Server-Sent Events, and Google's measurement completes it later.
+- **A progress that doesn't jump.** Nothing is shown before a run. While it runs, the percentage is an estimate that rises steadily and never reaches 100 until every check is done, then sweeps to the end.
 - **Partial failure is normal.** A timeout or a firewall only affects its own category, which says why it is incomplete.
 - **Explainable, deterministic scoring.** Each category is a plain average of named measurements, and the report shows what each one cost. No AI involved.
-- **Shareable reports.** Every report gets its own link (`/en/report/<id>`) with a preview image, kept for 30 days, and prints to a PDF with a cover.
+- **Shareable reports.** Every report gets its own link (`/en/report/<id>`) with a preview image, kept for 30 days, and prints to a PDF with a cover and a one-page score card.
 - **Batch mode.** With an access code, a list of up to 25 sites runs two at a time and exports to CSV.
 - **One run per URL.** Identical analyses at the same time share one PageSpeed run through a Redis lock.
 - **URLs treated as untrusted input.** Private networks blocked, every redirect rechecked, the address checked again at connection time (DNS rebinding), response size capped.
@@ -77,6 +82,8 @@ Next.js 16 (App Router, one route per language), React 19 (`<Activity>`, `<ViewT
 **Fetching URLs chosen by strangers.** A scanner is an SSRF vector by design. Protocol, port and host are validated, redirects are followed manually and rechecked, and an undici dispatcher checks the resolved address at connection time. That needs undici's own `fetch`, since Node's built-in one rejects the newer dispatcher, so Node 22.19+ is required.
 
 **Sites that refuse bots.** A 403 page parsed as HTML would invent findings like "no title". A refusal means "couldn't see it", never "missing". Partial reports say what's missing and are cached for 5 minutes instead of 6 hours.
+
+**A progress bar for a wait nobody knows.** The server only says when a check finished, and PageSpeed alone can take most of the run. The percentage follows a clock curve that slows toward 95, moves up when real checks land, never faster than a fixed speed, and ends in a sweep of fixed length. It can be wrong about how long is left, but it never goes backwards and never jumps. The curve is a pure function with tests.
 
 **One score from different sources.** Google scores, yes/no checks and ratios all become 0–100 measurements in a plain average. The weights are equal, not tuned: a missing description weighs as much as Google's whole SEO score.
 

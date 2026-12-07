@@ -87,4 +87,5 @@ The budgets in `scripts/check-bundle.mjs` are the measured sizes plus about 5%. 
 - **Coalescing:** start two `curl -N` requests for the same uncached URL a second apart. Both end with the same `checkedAt`, from one run.
 - **Batch:** set `BATCH_TOKEN` in `.env.local` and open `/pt-BR/batch`, or `curl -N -H "Authorization: Bearer <token>" "http://localhost:3000/api/analyze?url=example.com"`.
 - **Print:** Ctrl+P on a report. The page footer needs Chrome 131+.
+- **Screenshots:** `docs/assets` holds the home page, the report and the PDF cover, plus the share image for GitHub's social preview (1280×640). Build, start the app with the fake Redis above, seed a report, and capture at 1280×900 with Playwright. `/en/opengraph-image` is the source of the share image.
 - **Languages:** `/pt-BR` and `/en` directly, or `/` with a different `Accept-Language` or `?lang=en`. The choice is stored in the `isdias-lang` cookie.

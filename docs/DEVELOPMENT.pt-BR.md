@@ -87,4 +87,5 @@ Os orçamentos em `scripts/check-bundle.mjs` são os tamanhos medidos mais cerca
 - **Coalescing:** dispare dois `curl -N` para a mesma URL fora do cache, com um segundo de diferença. Os dois terminam com o mesmo `checkedAt`, de uma única execução.
 - **Lote:** defina `BATCH_TOKEN` no `.env.local` e abra `/pt-BR/batch`, ou `curl -N -H "Authorization: Bearer <token>" "http://localhost:3000/api/analyze?url=example.com"`.
 - **Impressão:** Ctrl+P num relatório. O rodapé das páginas precisa do Chrome 131+.
+- **Prints:** `docs/assets` guarda a página inicial, o relatório e a capa do PDF, mais a imagem de compartilhamento do GitHub (1280×640). Faça o build, suba o app com o Redis falso acima, grave um relatório e capture em 1280×900 com o Playwright. `/pt-BR/opengraph-image` é a fonte da imagem de compartilhamento.
 - **Idiomas:** `/pt-BR` e `/en` direto, ou `/` com outro `Accept-Language` ou `?lang=en`. A escolha fica no cookie `isdias-lang`.

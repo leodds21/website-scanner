@@ -12,8 +12,9 @@ One Next.js app (App Router, TypeScript). Each language has its own root layout;
 | `app/_shared/` | What those files render: root layout and metadata, `Scanner`, report page, preview images, error page |
 | `app/_shared/Scanner.tsx` | The client island: form, progress, report and next step, with `<Activity>` and `<ViewTransition>` |
 | `app/hooks/useAnalysis.ts` | Starts an analysis and reads the event stream |
+| `app/hooks/useSmoothProgress.ts` | The progress shown while checks run: a pure `advanceProgress` (clock curve toward 95, real checks count for their share, capped speed and acceleration, a fixed-length sweep to 100), plus the hook that drives it every frame |
 | `app/hooks/useReportLink.ts` | Keeps each screen in browser history and the report at its own address |
-| `app/components/` | One component per screen or report section; `ReportPrintCover` is the PDF's first page, `LogoMark` the LD symbol |
+| `app/components/` | One component per screen or report section; `ReportPrintCover` is the PDF's first page, `LogoMark` the LD symbol, `ScanDial` the home page's dial and `ScanPlan` its row of seven checks |
 | `app/_shared/BatchPage.tsx`, `lib/batch*.ts` | Batch page: list cleanup, runner, CSV |
 | `app/_shared/ogFonts.ts`, `ogMark.tsx` | Brand fonts and symbol for the preview images |
 | `app/i18n/` | One dictionary per language, the helpers that use them, locale constants |
@@ -28,7 +29,7 @@ One Next.js app (App Router, TypeScript). Each language has its own root layout;
 | `lib/checks/` | One file per check; HTML parsers share one page fetch and its headers |
 | `lib/safeFetch.ts` | The only way the server fetches an analyzed site (SSRF guard) |
 | `lib/score.ts` | Scores, including categories still being measured |
-| `lib/ring.ts`, `app/components/TickRing.tsx` | The ring of 100 ticks: on the home page one arc per check, on the report the measured categories share it and the lit ticks add up to the overall score |
+| `lib/ring.ts`, `app/components/TickRing.tsx` | The ring of 100 ticks: on the home page one arc per check and, while running, ticks that light with the percentage, on the report the measured categories share it and the lit ticks add up to the overall score |
 | `lib/issues.ts`, `lib/passes.ts` | Findings, their ranking, and what passed |
 | `lib/cache.ts`, `lib/rateLimit.ts`, `lib/kv.ts` | Upstash Redis, with an in-memory fallback |
 | `proxy.ts`, `lib/csp.ts` | Locale redirect, locale cookie and per-request CSP nonce |
@@ -135,7 +136,7 @@ The leader stores the final report under a 10-character base62 id (`crypto.getRa
 
 ## Print
 
-Printing a report gives a PDF: a dark cover (`ReportPrintCover`, on the named page `cover`, edge to edge), then light pages with the screen's toggles hidden and every section open. The page footer uses `@page` margin boxes (Chrome 131+; other browsers leave them out). Pages have no side margins and the content insets itself (`.print-inset`): Chrome lays the document out at the first page's width, so different side margins on the cover would push content past the edge.
+Printing a report gives a PDF: a dark cover (`ReportPrintCover`, on the named page `cover`, edge to edge), then a one-page score card and light pages with the screen's toggles hidden and every section open. The page footer uses `@page` margin boxes (Chrome 131+; other browsers leave them out). Pages have no side margins and the content insets itself (`.print-inset`): Chrome lays the document out at the first page's width, so different side margins on the cover would push content past the edge.
 
 ## Languages and CSP
 
