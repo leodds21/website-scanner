@@ -80,7 +80,7 @@ export function ReportScreen({
 
 
   return (
-    <div ref={rootRef} className="flex min-h-dvh flex-col">
+    <div ref={rootRef} className="flex min-h-dvh flex-col print:block print:min-h-0">
       <ReportPrintCover report={report} checkedAt={checkedAt} unfinished={unfinished} />
 
       <AppHeader className="print:hidden">
@@ -95,7 +95,7 @@ export function ReportScreen({
         </div>
       </AppHeader>
 
-      <main className="flex flex-1 flex-col">
+      <main className="flex flex-1 flex-col print:block">
         <div className="border-b border-[var(--color-line)] print:hidden">
           <PageContainer className="flex flex-col gap-1.5 pt-6 pb-6 sm:pt-8 sm:pb-6">
             <h1 className="max-w-[18ch] font-heading text-[40px] leading-[0.98] font-semibold tracking-[-0.04em] break-all sm:max-w-none sm:text-5xl lg:text-6xl">
@@ -118,7 +118,7 @@ export function ReportScreen({
         <PageContainer className="print-inset grid flex-1 items-start gap-10 py-10 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-14 lg:py-14 print:py-0">
           <ScoreSummary report={report} unfinished={unfinished} />
 
-          <div className="flex min-w-0 flex-col gap-14">
+          <div className="flex min-w-0 flex-col gap-14 print:gap-7">
             {unfinished && report.inProgress && (
               <p className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-5 py-4 text-sm leading-relaxed text-[var(--color-muted)] sm:px-6">
                 {t.googleUnfinished}
