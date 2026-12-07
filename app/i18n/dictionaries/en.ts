@@ -310,7 +310,7 @@ export const en: Dictionary = {
       description: "Without a label, screen reader users don't know what to enter in each field.",
     }),
     "broken-links": (params) => ({
-      title: `${params?.broken} of ${params?.checked} links tested on the homepage are broken.`,
+      title: `${params?.broken} of ${params?.checked} links tested on the homepage ${params?.broken === 1 ? "is" : "are"} broken.`,
       description: "A broken link is a dead end for whoever clicked it, and a bad signal to Google about how well-maintained the site is.",
     }),
     noindex: (params) => ({

@@ -12,7 +12,8 @@
   --color-muted: #aab8ca;
   --color-subtle: #8193ae;
   --color-accent: #2b6fe8;
-  --color-accent-hover: #3d7ef0;
+  /* Darker, not lighter: white text keeps 4.5:1 on hover too. */
+  --color-accent-hover: #2360d0;
   --color-link: #7fc4ff;
   --color-label: #68b5ff;
   /* Severity only. Each mark color has a lighter text tone for contrast. */

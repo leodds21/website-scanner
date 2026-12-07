@@ -45,7 +45,7 @@ export async function ReportPage({ locale, params }: { locale: Locale; params: P
       <AppHeader>
         <Brand />
       </AppHeader>
-      <PageContainer className="flex flex-1 flex-col items-start gap-4 py-16">
+      <PageContainer as="main" className="flex flex-1 flex-col items-start gap-4 py-16">
         <h1 className="font-heading text-3xl tracking-[-0.02em]">{t.reportExpiredTitle}</h1>
         <p className="max-w-xl text-[15px] leading-relaxed text-[var(--color-muted)]">{t.reportExpiredBody}</p>
         <a href={`/${locale}`} className={`${buttonClass.primary} mt-2`}>

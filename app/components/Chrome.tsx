@@ -70,6 +70,7 @@ export function ErrorNote({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function PageContainer({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1360px] px-5 sm:px-10 ${className}`}>{children}</div>;
+// `as="main"` on the one container that holds a screen's content.
+export function PageContainer({ children, className = "", as: Tag = "div" }: { children: React.ReactNode; className?: string; as?: "div" | "main" }) {
+  return <Tag className={`mx-auto w-full max-w-[1360px] px-5 sm:px-10 ${className}`}>{children}</Tag>;
 }

@@ -60,7 +60,7 @@ export function HomeScreen({
         <LanguageSwitcher disabled={analyzing} />
       </AppHeader>
 
-      <PageContainer className="grid flex-1 items-center gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <PageContainer as="main" className="grid flex-1 items-center gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <section className="flex min-w-0 flex-col gap-7">
           <h1 className="text-[40px] leading-[1.02] font-medium tracking-[-0.035em] sm:text-6xl">{t.homeHeadline}</h1>
           <p className="max-w-[520px] text-[17px] leading-relaxed text-[var(--color-muted)]">{t.homeIntro}</p>
