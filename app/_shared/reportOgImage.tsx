@@ -19,7 +19,7 @@ const SEVERITY_COLOR: Record<Severity, string> = {
 };
 
 const CATEGORIES = ["performance", "seo", "accessibility", "security"] as const;
-const RING = { lit: "#8ccbff", dim: "#22355a" };
+const RING = { lit: "#8ccbff", dim: "#4a6590" };
 
 // Only what the report page itself shows: domain, scores and date.
 export async function reportOgImage(locale: Locale, id: string) {

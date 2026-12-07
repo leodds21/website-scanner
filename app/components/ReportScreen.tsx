@@ -97,8 +97,8 @@ export function ReportScreen({
 
       <main className="flex flex-1 flex-col">
         <div className="border-b border-[var(--color-line)] print:hidden">
-          <PageContainer className="flex flex-col gap-3 pt-10 pb-9 sm:pt-14 sm:pb-12">
-            <h1 className="max-w-[18ch] font-heading text-[40px] leading-[0.98] font-semibold tracking-[-0.04em] break-all sm:max-w-none sm:text-6xl lg:text-7xl">
+          <PageContainer className="flex flex-col gap-1.5 pt-6 pb-6 sm:pt-8 sm:pb-6">
+            <h1 className="max-w-[18ch] font-heading text-[40px] leading-[0.98] font-semibold tracking-[-0.04em] break-all sm:max-w-none sm:text-5xl lg:text-6xl">
               <span className="sr-only">{t.reportHeading(report.domain)}</span>
               <span aria-hidden="true">{report.domain}</span>
             </h1>
@@ -108,7 +108,7 @@ export function ReportScreen({
               </p>
             )}
             {report.platform && (
-              <p className="w-fit rounded-full border border-[var(--color-line-strong)] px-3 py-1 font-mono text-xs text-[var(--color-muted)]">
+              <p className="w-fit rounded-full border border-[var(--color-line-strong)] px-3 py-1 text-xs text-[var(--color-muted)]">
                 {t.platformDetected(PLATFORM_NAMES[report.platform])}
               </p>
             )}
@@ -166,7 +166,7 @@ export function ReportScreen({
       </main>
 
       <footer className="mt-10 border-t border-[var(--color-line)] print:mt-8">
-        <PageContainer className="print-inset flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-6 font-mono text-xs text-[var(--color-subtle)]">
+        <PageContainer className="print-inset flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-6 text-xs text-[var(--color-subtle)]">
           <span className="flex items-center gap-2.5">
             <LogoMark size={14} />
             {t.printFooter(host)}

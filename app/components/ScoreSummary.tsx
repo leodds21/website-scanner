@@ -144,7 +144,7 @@ function CategoryRow({
       onPointerLeave={onRing ? () => onFocusChange(false) : undefined}
       onFocus={onRing ? () => onFocusChange(true) : undefined}
       onBlur={onRing ? (event) => !event.currentTarget.contains(event.relatedTarget) && onFocusChange(false) : undefined}
-      className={`rounded-lg px-3 py-2.5 transition-colors ${focused ? "bg-[var(--color-surface-raised)]" : ""}`}
+      className={`rounded-lg px-3 py-1.5 transition-colors ${focused ? "bg-[var(--color-surface-raised)]" : ""}`}
     >
       <Header
         // A scored category pins its lost points on the ring when tapped: touch has no hover.
@@ -159,10 +159,13 @@ function CategoryRow({
           {result.score !== null && <span className="sr-only"> · {t.severity[result.severity]}</span>}
         </span>
       </Header>
+      {pinned && result.score !== null && (
+        <p className="mt-1 pl-[18px] text-xs font-medium text-[var(--color-body)]">{t.ringPointsLost(100 - result.score)}</p>
+      )}
       {note && <p className="mt-1 pl-[18px] text-xs leading-snug text-[var(--color-subtle)]">{note}</p>}
       {result.score !== null && (
         <details className="pl-[18px]">
-          <ToggleSummary className="inline-flex min-h-10 text-xs">{t.scoreBreakdownToggle}</ToggleSummary>
+          <ToggleSummary className="inline-flex min-h-8 text-xs">{t.scoreBreakdownToggle}</ToggleSummary>
           <ScoreBreakdown score={result.score} components={result.components} onPointComponent={onPointComponent} />
         </details>
       )}
@@ -215,7 +218,7 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
   return (
     <aside
       aria-label={t.overallScore}
-      className="@container flex flex-col gap-6 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 sm:p-7 lg:sticky lg:top-6 print:rounded-lg"
+      className="@container flex flex-col gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 sm:p-6 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:overscroll-contain print:max-h-none print:overflow-visible print:rounded-lg"
     >
       <TickRing
         ticks={ring.ticks}
@@ -225,7 +228,7 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
         ownerColor={lostTone(focusOwner)}
         onSegmentPointer={(key) => setHover(key ? { category: key, owner: null } : null)}
         onSegmentSelect={togglePin}
-        className="mx-auto max-w-[340px]"
+        className="mx-auto max-w-[280px]"
       >
         {focus !== null && focusedScore !== null ? (
           <>
@@ -266,7 +269,7 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
       </div>
 
       {/* Two columns when the panel is wide (full-width on tablets), one in the desktop sidebar. */}
-      <ul className="grid gap-1 border-t border-[var(--color-line)] pt-3 @[34rem]:grid-cols-2 @[34rem]:gap-x-4">
+      <ul className="grid border-t border-[var(--color-line)] pt-2 @[34rem]:grid-cols-2 @[34rem]:gap-x-4">
         {CATEGORY_KEYS.map((key) => (
           <CategoryRow
             key={key}

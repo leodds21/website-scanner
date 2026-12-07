@@ -9,7 +9,7 @@ const OPTIONS: { value: Locale; label: string; fullName: string }[] = [
   { value: "en", label: "EN", fullName: "English" },
 ];
 
-const OPTION_CLASS = "inline-flex min-h-11 items-center border-b-2 px-3 font-mono text-xs";
+const OPTION_CLASS = "inline-flex min-h-11 items-center border-b-2 px-3 text-[13px] font-medium";
 
 // A plain link, not client navigation: each language has its own root layout.
 export function LanguageSwitcher({ disabled = false }: { disabled?: boolean }) {

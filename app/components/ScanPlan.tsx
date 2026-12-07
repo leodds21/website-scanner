@@ -5,7 +5,7 @@ import { LogoMark } from "./LogoMark";
 import { TickRing } from "./TickRing";
 import { useLanguage } from "@/app/i18n/LanguageContext";
 import { useSmoothProgress } from "@/app/hooks/useSmoothProgress";
-import { STEP_WEIGHT, scanRing } from "@/lib/ring";
+import { SCAN_GAP_DEG, STEP_WEIGHT, scanRing } from "@/lib/ring";
 import { SCAN_STEPS, type StepKey } from "@/lib/scanSteps";
 
 type StepStatus = "waiting" | "running" | "done";
@@ -75,7 +75,7 @@ export function ScanPlan({
       className="grid min-w-0 scroll-mt-4 items-center gap-8 sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-10"
     >
       <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[480px]">
-        <TickRing ticks={ring.ticks} segments={ring.segments} focus={focus} waiting={waiting} onSegmentPointer={setFocus} reveal={false}>
+        <TickRing ticks={ring.ticks} segments={ring.segments} focus={focus} waiting={waiting} onSegmentPointer={setFocus} reveal={false} gapDeg={SCAN_GAP_DEG}>
           <LogoMark size={64} />
           {running ? <LiveProgressReadout realPercent={realPercent} /> : <ProgressReadout percent={0} />}
         </TickRing>
@@ -89,7 +89,7 @@ export function ScanPlan({
             {t.scanPlan.heading}
           </h2>
           {/* One region for the plan, so rows don't each announce their status. */}
-          <span role="status" className="font-mono text-xs text-[var(--color-subtle)] tabular-nums">
+          <span role="status" className="text-[13px] text-[var(--color-subtle)] tabular-nums">
             {t.scanPlan.progress(doneCount, SCAN_STEPS.length)}
           </span>
         </div>
@@ -108,7 +108,7 @@ export function ScanPlan({
                   <span className="block text-[15px] font-medium text-[var(--color-text)]">{step.name}</span>
                   <span className="block text-[13px] text-[var(--color-subtle)]">{step.description}</span>
                 </span>
-                <span className="flex items-center justify-end gap-2 font-mono text-xs text-[var(--color-subtle)]">
+                <span className="flex items-center justify-end gap-2 text-[13px] text-[var(--color-subtle)]">
                   <StatusMark status={status} />
                   {t.scanPlan.status[status]}
                 </span>

@@ -6,7 +6,9 @@ export const RING_TICKS = 100;
 // Ring geometry in viewBox units (-210 to 210), shared by the page and the share image.
 export const RING_INNER = 168;
 export const RING_OUTER = 192;
-const SEGMENT_GAP_DEG = 2.6;
+export const SEGMENT_GAP_DEG = 2.6;
+// A ring of seven checks needs a clearer seam than one of four categories.
+export const SCAN_GAP_DEG = 6;
 
 export function polar(deg: number, r: number): { x: number; y: number } {
   const rad = ((deg - 90) * Math.PI) / 180;
@@ -14,9 +16,9 @@ export function polar(deg: number, r: number): { x: number; y: number } {
 }
 
 /** Angle of each tick, with a small gap where one segment meets the next. */
-export function tickAngles(segments: { start: number; ticks: number }[], total: number): number[] {
+export function tickAngles(segments: { start: number; ticks: number }[], total: number, gapDeg = SEGMENT_GAP_DEG): number[] {
   const angles: number[] = [];
-  const gap = segments.length > 1 ? SEGMENT_GAP_DEG : 0;
+  const gap = segments.length > 1 ? gapDeg : 0;
   for (const segment of segments) {
     const start = (segment.start / total) * 360 + gap / 2;
     const span = (segment.ticks / total) * 360 - gap;

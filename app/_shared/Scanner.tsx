@@ -149,7 +149,7 @@ function ReportLoading() {
   const { t } = useLanguage();
   return (
     <PageContainer className="flex flex-1 items-center py-16">
-      <p role="status" className="font-mono text-sm text-[var(--color-subtle)]">
+      <p role="status" className="text-sm text-[var(--color-subtle)]">
         {t.loadingReport}
       </p>
     </PageContainer>

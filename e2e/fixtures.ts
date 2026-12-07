@@ -136,6 +136,9 @@ export async function analyze(page: Page, url: string): Promise<void> {
   await page.goto("/pt-BR");
   await page.getByLabel("Endereço do site").fill(url);
   await page.getByRole("button", { name: /Rodar diagnóstico/ }).click();
+  // The cursor would rest where the button was, which can land on the report's ring
+  // and make it show that category instead of the overall score.
+  await page.mouse.move(0, 0);
 }
 
 // The same site while Google's measurement is still running.
