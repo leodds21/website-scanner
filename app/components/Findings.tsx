@@ -116,7 +116,7 @@ function GroupHeading({ id, severity, count }: { id: string; severity: IssueSeve
       <h2 id={id} className="text-[28px] tracking-[-0.02em]">
         {t.findingGroups[severity]}
       </h2>
-      <span className="flex items-center gap-2 font-mono text-xs text-[var(--color-subtle)]">
+      <span className="flex items-center gap-2 text-[13px] text-[var(--color-subtle)]">
         <SeverityMark kind={severity} />
         {t.issueSummary(counts)[0]}
         {severity === "sugestao" && ` · ${t.optionalNote}`}

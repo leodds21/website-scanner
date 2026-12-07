@@ -9,7 +9,7 @@ export function Brand() {
       <LogoMark size={20} />
       <span>
         lsdias<span className="text-[var(--color-link)]">.dev</span>{" "}
-        <span className="font-mono text-xs font-normal text-[var(--color-subtle)]">/ scanner</span>
+        <span className="text-sm font-normal text-[var(--color-subtle)]">/ scanner</span>
       </span>
     </a>
   );
