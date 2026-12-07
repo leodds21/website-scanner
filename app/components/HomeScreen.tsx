@@ -62,7 +62,7 @@ export function HomeScreen({
       </AppHeader>
 
       <PageContainer as="main" className="flex-1 pb-10 sm:pb-14">
-        <div className="overflow-hidden rounded-3xl border border-[var(--color-line)] bg-gradient-to-b from-[#0b1019] to-[#080c14] shadow-[inset_0_1px_0_rgb(160_190_255/0.08)]">
+        <div className="overflow-hidden rounded-3xl border border-[var(--color-line)] bg-linear-to-b from-[var(--color-surface)] to-[#080c14] shadow-[inset_0_1px_0_rgb(160_190_255/0.08)]">
           <div className="grid items-center gap-10 px-6 py-10 sm:px-12 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-14">
             <section className="flex min-w-0 flex-col gap-6">
               <h1 className="text-[40px] leading-[1.02] font-medium tracking-[-0.04em] sm:text-[62px]">{t.homeHeadline}</h1>
