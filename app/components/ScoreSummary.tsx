@@ -218,7 +218,7 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
   return (
     <aside
       aria-label={t.overallScore}
-      className="@container flex flex-col gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 sm:p-6 lg:sticky lg:top-6 print:rounded-lg"
+      className="@container flex flex-col gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-5 sm:p-6 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto lg:overscroll-contain print:max-h-none print:overflow-visible print:rounded-lg"
     >
       <TickRing
         ticks={ring.ticks}
@@ -228,7 +228,7 @@ export function ScoreSummary({ report, unfinished = false }: { report: AnalyzeRe
         ownerColor={lostTone(focusOwner)}
         onSegmentPointer={(key) => setHover(key ? { category: key, owner: null } : null)}
         onSegmentSelect={togglePin}
-        className="mx-auto max-w-[300px]"
+        className="mx-auto max-w-[280px]"
       >
         {focus !== null && focusedScore !== null ? (
           <>

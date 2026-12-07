@@ -97,7 +97,7 @@ export function ReportScreen({
 
       <main className="flex flex-1 flex-col">
         <div className="border-b border-[var(--color-line)] print:hidden">
-          <PageContainer className="flex flex-col gap-2 pt-8 pb-7 sm:pt-10 sm:pb-8">
+          <PageContainer className="flex flex-col gap-1.5 pt-6 pb-6 sm:pt-8 sm:pb-6">
             <h1 className="max-w-[18ch] font-heading text-[40px] leading-[0.98] font-semibold tracking-[-0.04em] break-all sm:max-w-none sm:text-5xl lg:text-6xl">
               <span className="sr-only">{t.reportHeading(report.domain)}</span>
               <span aria-hidden="true">{report.domain}</span>
