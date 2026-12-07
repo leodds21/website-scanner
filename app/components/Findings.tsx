@@ -71,7 +71,7 @@ function CriticalFinding({ issue }: { issue: Issue }) {
     <li
       id={`finding-${issue.code}`}
       tabIndex={-1}
-      className="flex scroll-mt-6 flex-col gap-3.5 rounded-xl border border-[var(--color-severity-critico)]/25 bg-[var(--color-severity-critico)]/[0.04] p-5 sm:p-7"
+      className="flex scroll-mt-6 flex-col gap-3.5 rounded-xl border border-[var(--color-severity-critico)]/25 bg-[var(--color-severity-critico)]/[0.04] p-5 sm:p-7 print:p-4"
     >
       <div className="flex flex-col gap-1">
         <h3 className="text-xl tracking-[-0.01em]">{title}</h3>
@@ -95,7 +95,7 @@ function FindingRow({ issue }: { issue: Issue }) {
     <li
       id={`finding-${issue.code}`}
       tabIndex={-1}
-      className="flex scroll-mt-6 flex-col gap-1.5 border-b border-[var(--color-line)] px-5 py-5 last:border-b-0 sm:px-7"
+      className="flex scroll-mt-6 flex-col gap-1.5 border-b border-[var(--color-line)] px-5 py-5 last:border-b-0 sm:px-7 print:py-3.5"
     >
       <div className="flex flex-col gap-0.5">
         <h3 className="text-base font-semibold">{title}</h3>
@@ -139,7 +139,7 @@ export function Findings({ issues, score }: { issues: Issue[]; score: Aggregated
   );
 
   return (
-    <div className="flex flex-col gap-12">
+    <div className="flex flex-col gap-12 print:gap-7">
       {groups.map(({ severity, items }) => {
         const headingId = `findings-${severity}`;
         if (severity === "critico") {
