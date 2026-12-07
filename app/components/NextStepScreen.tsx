@@ -61,7 +61,7 @@ export function NextStepScreen({
         </button>
       </AppHeader>
 
-      <PageContainer className="grid flex-1 items-start gap-10 py-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16 lg:py-14">
+      <PageContainer as="main" className="grid flex-1 items-start gap-10 py-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16 lg:py-14">
         <section className="flex min-w-0 flex-col gap-6">
           <p className="font-mono text-[11px] tracking-[0.18em] text-[var(--color-label)] uppercase">{copy.kicker}</p>
           <h1 className="text-[34px] leading-[1.08] font-medium tracking-[-0.03em] sm:text-[44px]">{copy.headline}</h1>

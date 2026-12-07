@@ -144,7 +144,7 @@ export function BatchPage() {
       <AppHeader>
         <Brand />
       </AppHeader>
-      <PageContainer className="flex flex-1 flex-col gap-8 py-10 sm:py-14">
+      <PageContainer as="main" className="flex flex-1 flex-col gap-8 py-10 sm:py-14">
         <section className="flex max-w-2xl flex-col gap-5">
           <h1 className="font-heading text-4xl tracking-[-0.03em]">{t.batch.title}</h1>
           <p className="text-[15px] leading-relaxed text-[var(--color-muted)]">{t.batch.intro}</p>
