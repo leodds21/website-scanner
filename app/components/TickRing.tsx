@@ -1,30 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { RingSegment, RingTick } from "@/lib/ring";
-
-// In viewBox units; the ring scales with its container, so it stays sharp at any size.
-const R_INNER = 168;
-const R_OUTER = 192;
-const SEGMENT_GAP_DEG = 2.6;
-
-type Point = { x: number; y: number };
-const polar = (deg: number, r: number): Point => {
-  const rad = ((deg - 90) * Math.PI) / 180;
-  return { x: Math.cos(rad) * r, y: Math.sin(rad) * r };
-};
-
-/** Angle of each tick, with a small gap where one segment meets the next. */
-function tickAngles(segments: RingSegment[], total: number): number[] {
-  const angles: number[] = [];
-  const gap = segments.length > 1 ? SEGMENT_GAP_DEG : 0;
-  for (const segment of segments) {
-    const start = (segment.start / total) * 360 + gap / 2;
-    const span = (segment.ticks / total) * 360 - gap;
-    for (let i = 0; i < segment.ticks; i++) angles.push(start + ((i + 0.5) * span) / segment.ticks);
-  }
-  return angles;
-}
+import { RING_INNER as R_INNER, RING_OUTER as R_OUTER, polar, tickAngles, type RingSegment, type RingTick } from "@/lib/ring";
 
 function wedge(from: number, to: number): string {
   const a = polar(from, R_INNER - 30);

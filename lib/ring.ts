@@ -3,6 +3,28 @@ import { SCAN_STEPS, type StepKey } from "./scanSteps";
 
 export const RING_TICKS = 100;
 
+// Ring geometry in viewBox units (-210 to 210), shared by the page and the share image.
+export const RING_INNER = 168;
+export const RING_OUTER = 192;
+const SEGMENT_GAP_DEG = 2.6;
+
+export function polar(deg: number, r: number): { x: number; y: number } {
+  const rad = ((deg - 90) * Math.PI) / 180;
+  return { x: Math.cos(rad) * r, y: Math.sin(rad) * r };
+}
+
+/** Angle of each tick, with a small gap where one segment meets the next. */
+export function tickAngles(segments: { start: number; ticks: number }[], total: number): number[] {
+  const angles: number[] = [];
+  const gap = segments.length > 1 ? SEGMENT_GAP_DEG : 0;
+  for (const segment of segments) {
+    const start = (segment.start / total) * 360 + gap / 2;
+    const span = (segment.ticks / total) * 360 - gap;
+    for (let i = 0; i < segment.ticks; i++) angles.push(start + ((i + 0.5) * span) / segment.ticks);
+  }
+  return angles;
+}
+
 export type RingSegmentInput<K extends string = string, O extends string = string> = {
   key: K;
   // Share of the ring, in any unit: spans are scaled to RING_TICKS.
