@@ -23,6 +23,8 @@ export type TickRingProps<K extends string, O extends string> = {
   // Segments still working: their dark ticks breathe.
   waiting?: ReadonlySet<K>;
   onSegmentPointer?: (segment: K | null) => void;
+  // A tap or click on a segment: touch has no hover, so this is how a phone pins one.
+  onSegmentSelect?: (segment: K) => void;
   // Lit ticks light in sequence once, when the ring first shows.
   reveal?: boolean;
   className?: string;
@@ -37,6 +39,7 @@ export function TickRing<K extends string, O extends string>({
   ownerColor,
   waiting,
   onSegmentPointer,
+  onSegmentSelect,
   reveal = true,
   className = "",
   children,
@@ -99,6 +102,7 @@ export function TickRing<K extends string, O extends string>({
                 className="cursor-pointer"
                 onPointerEnter={() => onSegmentPointer(segment.key)}
                 onPointerLeave={() => onSegmentPointer(null)}
+                onClick={() => onSegmentSelect?.(segment.key)}
               />
             );
           })}

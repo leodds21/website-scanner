@@ -62,7 +62,7 @@ export const ptBR: Dictionary = {
   },
   overallScore: "Nota geral",
   ringPointsLost: (points) => (points === 0 ? "nada perdido" : points === 1 ? "perdeu 1 ponto" : `perdeu ${points} pontos`),
-  ringHint: "Cada marcação acesa é um ponto da nota. Passe o mouse numa categoria para ver onde os pontos se perderam.",
+  ringHint: "Cada marcação acesa é um ponto da nota. Toque ou passe o mouse numa categoria para ver onde os pontos se perderam.",
   scoreLabelOk: "Está bem",
   scoreLabelAttention: "Precisa de atenção",
   scoreLabelCritical: "Tem problemas sérios",

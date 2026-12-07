@@ -61,7 +61,7 @@ export const en: Dictionary = {
   },
   overallScore: "Overall score",
   ringPointsLost: (points) => (points === 0 ? "nothing lost" : points === 1 ? "lost 1 point" : `lost ${points} points`),
-  ringHint: "Each lit tick is one point of the score. Point at a category to see where its points went.",
+  ringHint: "Each lit tick is one point of the score. Tap or point at a category to see where its points went.",
   scoreLabelOk: "Looking good",
   scoreLabelAttention: "Needs attention",
   scoreLabelCritical: "Has serious problems",

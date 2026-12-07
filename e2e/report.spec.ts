@@ -129,6 +129,34 @@ test.describe("report", () => {
     await expect(finding).toBeInViewport();
   });
 
+  test("the ring shows where a category lost its points, by hover or by tap", async ({ page }) => {
+    await mockAnalysis(page, REPORT_WITH_FINDINGS);
+    await analyze(page, "exemplo.com.br");
+    const summary = page.getByRole("complementary", { name: "Nota geral" });
+    const center = summary.locator(".pointer-events-none");
+    await expect(center).toContainText("56");
+
+    // The mouse: pointing shows it, leaving puts the overall score back. The report
+    // arrives under a 200 ms screen transition that swallows the pointer, so retry.
+    const seo = summary.getByRole("listitem").filter({ hasText: "SEO" });
+    await expect(async () => {
+      await page.mouse.move(0, 0);
+      await seo.getByRole("button", { name: /SEO/ }).hover();
+      await expect(center).toContainText("perdeu 34 pontos", { timeout: 500 });
+    }).toPass();
+    await page.mouse.move(0, 0);
+    await expect(center).toContainText("56");
+
+    // A tap (no hover on a phone) pins it, and a second tap lets it go.
+    await seo.getByRole("button", { name: /SEO/ }).click();
+    await page.mouse.move(0, 0);
+    await expect(center).toContainText("perdeu 34 pontos");
+    await expect(seo.getByRole("button", { name: /SEO/ })).toHaveAttribute("aria-pressed", "true");
+    await seo.getByRole("button", { name: /SEO/ }).click();
+    await page.mouse.move(0, 0);
+    await expect(center).toContainText("56");
+  });
+
   test("explains each category's score from the measurements it was averaged from", async ({ page }) => {
     await mockAnalysis(page, REPORT_WITH_FINDINGS);
     await analyze(page, "exemplo.com.br");
