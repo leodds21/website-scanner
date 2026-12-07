@@ -42,6 +42,9 @@ export type Dictionary = {
     sections: { label: string; text: string }[];
   };
   overallScore: string;
+  // The tick ring around the overall score.
+  ringPointsLost: (points: number) => string;
+  ringHint: string;
   scoreLabelOk: string;
   scoreLabelAttention: string;
   scoreLabelCritical: string;
@@ -76,7 +79,6 @@ export type Dictionary = {
   coverageNote: (measured: number) => string;
   blockedNote: string;
   manualAnalysisButton: string;
-  manualKicker: string;
   manualHeadline: string;
   manualBody: string;
   manualMessagePrefill: (domain: string) => string;
@@ -98,9 +100,7 @@ export type Dictionary = {
   newAnalysis: string;
   reportCta: string;
   reportCtaBody: string;
-  // Mono label above the analyzed domain, and on the print cover.
-  reportEyebrow: string;
-  reportSections: Record<"priority" | "findings" | "passes", string>;
+  // The analysis date under the domain, and on the print cover.
   coverAnalyzedOn: string;
   coverReportLink: string;
   printButton: string;
@@ -110,7 +110,6 @@ export type Dictionary = {
   nextStepButtonClean: string;
   cleanHeadline: string;
   cleanBody: string;
-  nextStepKicker: string;
   nextStepHeadline: string;
   nextStepBody: string;
   recommendationsHeading: string;

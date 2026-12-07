@@ -62,9 +62,10 @@ test.describe("home", () => {
     await expect(plan.getByRole("status")).toHaveText("0 / 7 concluídas");
     await expect(plan.getByRole("progressbar", { name: "Progresso" })).toHaveAttribute("aria-valuenow", "0");
     await expect(plan.getByText("0%")).toBeVisible();
-    // The scan animation belongs to a run; the idle plan has the standby wave instead.
-    await expect(plan.locator(".scan-overlay")).toHaveCount(0);
-    await expect(plan.locator(".idle-wave")).toHaveCount(7);
+    // Before a run the dial waits with one point of light circling it, as on lsdias.dev.
+    await expect(plan).toHaveAttribute("data-state", "idle");
+    await expect(plan.locator(".ring-orbit")).toHaveCount(1);
+    await expect(plan.locator(".ring-tick")).toHaveCount(100);
   });
 
   test("keeps the live progress on screen while the checks run, phone included", async ({ page }) => {
@@ -74,8 +75,11 @@ test.describe("home", () => {
 
     await expect(page.getByRole("button", { name: "Analisando…" })).toBeDisabled();
     await expect(page.getByRole("progressbar", { name: "Progresso" })).toBeInViewport();
-    await expect(page.locator(".scan-overlay")).toHaveCount(1);
-    await expect(page.locator(".idle-wave")).toHaveCount(0);
+    const plan = page.getByRole("region", { name: /plano da varredura/i });
+    await expect(plan).toHaveAttribute("data-state", "running");
+    await expect(plan.locator(".ring-orbit")).toHaveCount(0);
+    // Every check is still out, so all 100 ticks breathe.
+    await expect(plan.locator(".ring-tick-wait")).toHaveCount(100);
   });
 });
 

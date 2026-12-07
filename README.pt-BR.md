@@ -13,7 +13,7 @@ Cole qualquer URL pública; sem cadastro.
 
 [Arquitetura](docs/ARCHITECTURE.pt-BR.md) · [Desenvolvimento](docs/DEVELOPMENT.pt-BR.md) · [Segurança](SECURITY.pt-BR.md) · [Contribuindo](CONTRIBUTING.pt-BR.md)
 
-![Um relatório pronto: nota geral com a explicação por categoria à esquerda, "Corrija primeiro" e os achados agrupados por gravidade à direita](docs/assets/report.pt-BR.png)
+![Um relatório pronto: a nota geral como um anel de 100 marcações, com a explicação por categoria à esquerda, "Corrija primeiro" e os achados agrupados por gravidade à direita](docs/assets/report.pt-BR.png)
 
 Eu avaliava sites à mão, em várias ferramentas, e depois traduzia o resultado para quem não é da área. Este app roda as mesmas checagens toda vez e explica cada ponto que tira, numa linguagem que o dono do site entende.
 

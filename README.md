@@ -13,7 +13,7 @@ Paste any public URL; no account needed.
 
 [Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-![A completed report: overall score with a per-category breakdown on the left, "Fix these first" and findings grouped by severity on the right](docs/assets/report.png)
+![A completed report: the overall score as a ring of 100 ticks with a per-category breakdown on the left, "Fix these first" and findings grouped by severity on the right](docs/assets/report.png)
 
 I used to check sites by hand across several tools and then translate the results for people who aren't technical. This app runs the same checks every time and explains every point it takes off, in terms the site's owner can follow.
 

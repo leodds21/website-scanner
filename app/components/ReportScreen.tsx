@@ -24,20 +24,6 @@ const PLATFORM_NAMES: Record<TechPlatform, string> = {
   shopify: "Shopify",
 };
 
-// A numbered label above each part of the report, like the site's section eyebrows.
-function ReportBlock({ index, label, children }: { index: number; label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col gap-5">
-      <p className="print-keep-with-next flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-[var(--color-label)] uppercase">
-        <span>{String(index).padStart(2, "0")}</span>
-        <span aria-hidden="true" className="h-px w-8 bg-[var(--color-line-strong)]" />
-        <span>{label}</span>
-      </p>
-      {children}
-    </div>
-  );
-}
-
 export function ReportScreen({
   report,
   unfinished = false,
@@ -92,7 +78,6 @@ export function ReportScreen({
   const host = new URL(SITE_URL).host;
   const reportPath = report.id ? `${host}/${locale}/report/${report.id}` : null;
 
-  let block = 0;
 
   return (
     <div ref={rootRef} className="flex min-h-dvh flex-col">
@@ -111,17 +96,17 @@ export function ReportScreen({
       </AppHeader>
 
       <main className="flex flex-1 flex-col">
-        <div className="relative overflow-hidden border-b border-[var(--color-line)] print:hidden">
-          <div aria-hidden="true" className="report-grid" />
-          <PageContainer className="relative flex flex-col gap-4 pt-12 pb-10 sm:pt-16 sm:pb-14">
-            <p className="font-mono text-[11px] tracking-[0.22em] text-[var(--color-label)] uppercase">
-              {t.reportEyebrow}
-              {checkedAt && <span className="text-[var(--color-subtle)]"> · {checkedAt}</span>}
-            </p>
+        <div className="border-b border-[var(--color-line)] print:hidden">
+          <PageContainer className="flex flex-col gap-3 pt-10 pb-9 sm:pt-14 sm:pb-12">
             <h1 className="max-w-[18ch] font-heading text-[40px] leading-[0.98] font-semibold tracking-[-0.04em] break-all sm:max-w-none sm:text-6xl lg:text-7xl">
               <span className="sr-only">{t.reportHeading(report.domain)}</span>
               <span aria-hidden="true">{report.domain}</span>
             </h1>
+            {checkedAt && (
+              <p className="text-[15px] text-[var(--color-muted)]">
+                {t.coverAnalyzedOn} {checkedAt}
+              </p>
+            )}
             {report.platform && (
               <p className="w-fit rounded-full border border-[var(--color-line-strong)] px-3 py-1 font-mono text-xs text-[var(--color-muted)]">
                 {t.platformDetected(PLATFORM_NAMES[report.platform])}
@@ -156,27 +141,18 @@ export function ReportScreen({
             )}
 
             {report.issues.length > 0 && (
-              <ReportBlock index={++block} label={t.reportSections.priority}>
-                <TopIssues issues={report.issues} score={report.score} provisional={report.inProgress && !unfinished} />
-              </ReportBlock>
+              <TopIssues issues={report.issues} score={report.score} provisional={report.inProgress && !unfinished} />
             )}
-            <ReportBlock index={++block} label={t.reportSections.findings}>
-              <Findings issues={report.issues} score={report.score} />
-            </ReportBlock>
-            {report.passed.length > 0 && (
-              <ReportBlock index={++block} label={t.reportSections.passes}>
-                <Passes passes={report.passed} open={report.issues.length === 0} />
-              </ReportBlock>
-            )}
+            <Findings issues={report.issues} score={report.score} />
+            {report.passed.length > 0 && <Passes passes={report.passed} open={report.issues.length === 0} />}
 
-            <section className="relative mt-4 flex flex-col gap-6 overflow-hidden rounded-xl border border-[var(--color-line-strong)] bg-[var(--color-surface)] p-6 sm:p-10 print:hidden">
-              <div aria-hidden="true" className="report-grid" />
-              <div className="relative flex flex-col gap-4">
+            <section className="mt-4 flex flex-col gap-6 rounded-2xl border border-[var(--color-line-strong)] bg-[var(--color-surface)] p-6 sm:p-10 print:hidden">
+              <div className="flex flex-col gap-4">
                 <LogoMark size={32} />
                 <h2 className="max-w-[22ch] text-3xl leading-[1.08] tracking-[-0.025em] sm:text-4xl">{t.reportCta}</h2>
                 <p className="max-w-[58ch] text-[15px] leading-relaxed text-[var(--color-muted)]">{t.reportCtaBody}</p>
               </div>
-              <div className="relative flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2.5">
                 <button type="button" onClick={primaryAction} className={`${buttonClass.primary} min-h-12 px-7 text-base`}>
                   {primaryLabel}
                 </button>

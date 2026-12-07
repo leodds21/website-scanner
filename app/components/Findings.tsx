@@ -73,9 +73,9 @@ function CriticalFinding({ issue }: { issue: Issue }) {
       tabIndex={-1}
       className="flex scroll-mt-6 flex-col gap-3.5 rounded-xl border border-[var(--color-severity-critico)]/25 bg-[var(--color-severity-critico)]/[0.04] p-5 sm:p-7"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <div className="flex flex-col gap-1">
         <h3 className="text-xl tracking-[-0.01em]">{title}</h3>
-        <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--color-subtle)] uppercase">{t.categories[issue.category]}</span>
+        <span className="text-[13px] text-[var(--color-subtle)]">{t.categories[issue.category]}</span>
       </div>
       <p className="text-[15px] leading-relaxed text-[var(--color-muted)]">{description}</p>
       <AffectedItems issue={issue} compact />
@@ -97,9 +97,9 @@ function FindingRow({ issue }: { issue: Issue }) {
       tabIndex={-1}
       className="flex scroll-mt-6 flex-col gap-1.5 border-b border-[var(--color-line)] px-5 py-5 last:border-b-0 sm:px-7"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <div className="flex flex-col gap-0.5">
         <h3 className="text-base font-semibold">{title}</h3>
-        <span className="font-mono text-[11px] tracking-[0.14em] text-[var(--color-subtle)] uppercase">{t.categories[issue.category]}</span>
+        <span className="text-[13px] text-[var(--color-subtle)]">{t.categories[issue.category]}</span>
       </div>
       <p className="text-sm leading-relaxed text-[var(--color-muted)]">{description}</p>
       {recommendation && <HowToFix issue={issue} recommendation={recommendation} />}
