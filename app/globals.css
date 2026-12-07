@@ -4,6 +4,7 @@
 :root {
   --color-bg: #0b0d12;
   --color-surface: #0f1626;
+  --color-surface-raised: #142038;
   --color-field: #111827;
   --color-line: #1c2536;
   --color-line-strong: #2a3650;
@@ -24,6 +25,11 @@
   --color-severity-ok: #6fd3a8;
   --color-severity-ok-text: #9fddbf;
   --color-severity-sugestao: #9fb2cc;
+  /* The tick ring: lit ticks are points kept, dim ones points lost. */
+  --ring-lit: #8ccbff;
+  --ring-lit-muted: #3d5d87;
+  --ring-dim: #22355a;
+  --ring-lost: #5b7499;
 }
 
 @theme inline {
@@ -50,110 +56,28 @@
   }
 }
 
-/* No transition: useSmoothProgress animates the width per frame. */
-.progress-fill {
-  height: 100%;
-  background: var(--color-accent);
-}
-
-.progress-fill.is-live {
-  box-shadow: 0 0 10px 1px rgb(127 196 255 / 0.55);
-}
-
-/* Matches the scanner on lsdias.dev. */
-.scan-overlay {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, rgb(79 163 255 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(79 163 255 / 0.07) 1px, transparent 1px);
-  background-size: 24px 24px;
-  animation: scan-fade-in 0.6s ease-out both;
-}
-
-/* The scanner's grid, still, behind the report's opening; fades out downward. */
-.report-grid {
+/* Before a run, one point of light circles the dial, as on lsdias.dev's opening.
+   Only the layer rotates, so the dot stays sharp. */
+.ring-orbit {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 55% 90% at 8% 0%, rgb(43 111 232 / 0.16), transparent 70%),
-    linear-gradient(to right, rgb(79 163 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(79 163 255 / 0.06) 1px, transparent 1px);
-  background-size: auto, 24px 24px, 24px 24px;
-  mask-image: linear-gradient(to bottom, black 35%, transparent);
+  animation: ring-orbit 16s linear infinite;
 }
-
-/* The LD mark's gradient, for thin brand rules. */
-.brand-rule {
-  background: linear-gradient(90deg, #6bcffa, #2e8bff 46%, #0b4ff5);
-}
-
-/* Moved by transform alone, so it stays smooth. */
-.scan-sweep {
-  position: absolute;
-  inset: 0;
-  mix-blend-mode: screen;
-  animation: scan-sweep 4.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-.scan-sweep::after {
+.ring-orbit::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -32px;
-  height: 64px;
-  background:
-    linear-gradient(to bottom, transparent calc(50% - 0.5px), rgb(190 225 255 / 0.7) calc(50% - 0.5px), rgb(190 225 255 / 0.7) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
-    linear-gradient(to bottom, rgb(127 196 255 / 0), rgb(127 196 255 / 0.22) 50%, rgb(127 196 255 / 0));
-}
-
-@keyframes scan-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes scan-sweep {
-  0% { opacity: 0; transform: translateY(-100%); }
-  10% { opacity: 1; }
-  62% { opacity: 1; }
-  72% { opacity: 0; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(0); }
-}
-
-.scan-ping {
-  position: absolute;
-  inset: -3px;
+  top: 7.1%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
   border-radius: 9999px;
-  border: 1.5px solid var(--color-severity-ok);
-  animation: scan-ping 0.9s ease-out both;
+  background: var(--ring-lit);
 }
 
-@keyframes scan-ping {
-  0% { opacity: 0.8; transform: scale(0.3); }
-  100% { opacity: 0; transform: scale(2.2); }
-}
-
-/* Idle wave; each row's delay is set inline. */
-.idle-wave {
-  animation: idle-wave 6s ease-in-out infinite;
-}
-
-@keyframes idle-wave {
-  0%, 14%, 100% {
-    transform: scale(1);
-    border-color: var(--color-line-strong);
-    background-color: transparent;
-    box-shadow: none;
-  }
-  6% {
-    transform: scale(1.25);
-    border-color: var(--color-link);
-    background-color: rgb(127 196 255 / 0.25);
-    box-shadow: 0 0 8px rgb(127 196 255 / 0.5);
-  }
+@keyframes ring-orbit {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes pulse-dot {
@@ -162,6 +86,21 @@
 }
 .pulse-dot {
   animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+/* Color only: geometry never animates, so the ring stays sharp at any size. */
+.ring-tick {
+  transition: stroke 420ms cubic-bezier(0.16, 1, 0.3, 1), stroke-opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), stroke-width 200ms ease-out;
+}
+
+/* A check still running: its ticks breathe in a wave around its arc. */
+.ring-tick-wait {
+  animation: ring-wait 1.6s ease-in-out infinite;
+}
+
+@keyframes ring-wait {
+  0%, 100% { stroke: var(--ring-dim); }
+  50% { stroke: #2f4a73; }
 }
 
 :focus-visible {
