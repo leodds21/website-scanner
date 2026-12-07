@@ -85,7 +85,7 @@ export function HomeScreen({
               ref={runRef}
               type="submit"
               disabled={analyzing || !url.trim()}
-              className="min-h-14 rounded-full bg-[var(--color-accent)] px-7 font-heading text-[17px] font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:bg-[var(--color-line-strong)] disabled:text-[var(--color-muted)]"
+              className="min-h-14 rounded-full bg-[var(--color-accent)] px-7 font-heading text-[17px] font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] disabled:cursor-not-allowed disabled:bg-[var(--color-accent)]/40 disabled:text-white/70"
             >
               {analyzing ? t.runningButton : t.runButton}
             </button>
